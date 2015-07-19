@@ -57,6 +57,7 @@ Grapes:
 ```
 
 Gradle:
+
 ```groovy
 compile 'com.jayway.awaitility:awaitility-groovy:1.6.3'
 ```
