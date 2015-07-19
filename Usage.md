@@ -9,9 +9,9 @@ For Groovy documentation click [here](Groovy).
   1. [Proxy based conditions](#example-3---proxy-based-conditions)
   1. [Fields](#example-4---fields)
   1. [Atomic](#example-5---atomic)
-  1. Example 6 - Advanced
-  1. Example 7 - Java 8
-  1. Example 8 - Using AssertJ or Fest Assert
+  1. [Advanced](#example-6---advanced)
+  1. [Java 8](#example-7---java-8)
+  1. [Using AssertJ or Fest Assert](#example-8---simple)
 1. Exception handling
 1. Deadlock detection
 1. Defaults
