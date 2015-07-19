@@ -1,14 +1,12 @@
-= Scala API =
+Awaitility has a Scala API that allows you to write 
 
-We have also added a Scala API that allows you to write 
-
-{{{
+```scala
 await until { numberOfReceivedMessages() > 3 }
-}}}
+```
 
 What you actually provide is a no argument function that returns a `scala.Boolean`. To make this work you simply mixin the `AwaitilitySupport` trait that is provided in the awaitility-scala module. Example:
 
-{{{
+```scala
 class MyTest extends AwaitilitySupport {
   @Test
   def functionAsCondition() = {
@@ -24,17 +22,17 @@ class MyTest extends AwaitilitySupport {
   }
 // ...
 }
-}}}
+```
 
 Use the following Maven dependency:
 
-{{{
+```xml
 <dependency>
     <groupId>com.jayway.awaitility</groupId>
     <artifactId>awaitility-scala</artifactId>
     <version>${awaitility.version}</version>
 </dependency>
-}}}
+```
 
 = Example =
-# [http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala Scala example]
+* [Scala example](http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala)
