@@ -1,5 +1,3 @@
-#summary Groovy API for Awaitility
-
 = Groovy API =
 
 We have also added a Groovy API that allows you to write 
@@ -51,4 +49,5 @@ class AwaitilitySupportTest {
 
 = Example =
 1. <a href="https://github.com/jayway/awaitility/blob/master/awaitility-groovy/src/test/groovy/com/jayway/awaitility/groovy/AwaitilityTraitTest.groovy">Groovy Trait Example</a>
+
 2. <a href="http://github.com/jayway/awaitility/blob/master/awaitility-groovy/src/test/groovy/com/jayway/awaitility/groovy/AwaitilitySupportTest.groovy">Groovy Mixin Example</a>
