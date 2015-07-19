@@ -1,6 +1,6 @@
-= Installation = 
+# Installation
 
-== Java DSL ==
+## Java DSL
 Maven:
 
 ```xml
@@ -17,7 +17,7 @@ Gradle:
 compile 'com.jayway.awaitility:awaitility:1.6.3'
 ```
 
-== Scala DSL ==
+## Scala DSL
 Maven:
 ```xml
 <dependency>
@@ -38,7 +38,7 @@ Gradle:
 compile 'com.jayway.awaitility:awaitility-scala:1.6.3'
 ```
 
-== Groovy DSL ==
+## Groovy DSL
 Maven:
 ```xml
 <dependency>
@@ -61,8 +61,8 @@ Gradle:
 compile 'com.jayway.awaitility:awaitility-groovy:1.6.3'
 ```
 
-== Non-Maven / Gradle users ==
-Download [http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip Awaitility] and put it in your class-path. You may also need to download the [http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip third-party dependencies] and put them in your classpath as well. Scala users must also download [http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip awaitility-scala] and Groovy users must download [http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip awaitility-groovy].
+## Non-Maven / Gradle users
+Download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">Awaitility</a> and put it in your class-path. You may also need to download the <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip">third-party dependencies</a> and put them in your classpath as well. Scala users must also download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip">awaitility-scala</a> and Groovy users must download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip">awaitility-groovy</a>.
 
-= Documentation =
+# Documentation
 When you've successfully downloaded and configured Awaitility in your classpath please refer to the [user guide](Usage) for examples.
