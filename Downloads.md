@@ -6,15 +6,10 @@ Google no longer accepts uploading of new binaries to the Google Code page so th
 
 | File        | Description   |
 | ----------- |---------------|
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">awaitility-1.6.3.zip</a>      | Awaitility Java DSL 1.6.3 (including javadocs and source) |
-| col 2 is      | centered      |
-| zebra stripes | are neat      |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">awaitility-1.6.3.zip</a> | Awaitility Java DSL 1.6.3 (including javadocs and source) |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip">awaitility-groovy-1.6.3.zip</a> | Awaitility Groovy DSL 1.6.3 (including javadocs and source, requires Java DSL) |
 
-<table>
-    <tr><th>File<th><th>Description</th></tr>
-    <tr><td>[http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip awaitility-1.6.3.zip]</td><td>Awaitility Java DSL 1.6.3 (including javadocs and source)</td></tr>
-    <tr><td>[http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip awaitility-groovy-1.6.3.zip]</td><td>Awaitility Groovy DSL 1.6.3 (including javadocs and source, requires Java DSL)</td></tr>
-    <tr><td>[http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip awaitility-scala-1.6.3.zip]</td><td>Awaitility Scala DSL 1.6.3 (including javadocs and source, requires Java DSL)</td></tr>
+[http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip awaitility-scala-1.6.3.zip] Awaitility Scala DSL 1.6.3 (including javadocs and source, requires Java DSL)</td></tr>
     <tr><td>[http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip awaitility-dependencies.zip]</td><td>Awaitility Java third-party dependencies (required)</td></tr>
     <tr><td>[https://code.google.com/p/awaitility/downloads/detail?name=awaitility-jfokus-2012.pdf awaitility-jfokus-2012.pdf]</td><td>Presentation from JFokus 2012</td></tr>
 </table>
