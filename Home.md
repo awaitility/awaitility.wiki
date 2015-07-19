@@ -1,1 +1,1 @@
-Welcome to the awaitility wiki!
+Welcome to Awaitility
