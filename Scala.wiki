@@ -1,5 +1,3 @@
-#summary Scala API for Awaitility
-
 = Scala API =
 
 We have also added a Scala API that allows you to write 
@@ -39,4 +37,4 @@ Use the following Maven dependency:
 }}}
 
 = Example =
-  # [http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala Scala example]
+# [http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala Scala example]
