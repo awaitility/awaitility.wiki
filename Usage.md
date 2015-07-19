@@ -56,7 +56,7 @@ private Callable<Boolean> newUserIsAdded() {
 }
 ```
 
-By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/ConditionTimeoutException.html ConditionTimeoutException] failing the test. If you want a different timeout you can define it like this:
+By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.3/com/jayway/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
 
 ```java
 await().atMost(5, SECONDS).until(newUserWasAdded());
@@ -181,10 +181,10 @@ await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isE
 By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
 # Deadlock detection
-Awaitility 1.6.3 automatically detect deadlocks and associates the cause of the [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/ConditionTimeoutException.html ConditionTimeoutException]  with a [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
+Awaitility 1.6.3 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.3/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
 
 # Defaults
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://www.javadoc.io/doc/com.jayway.awaitility/awaitility/1.6.3/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.3/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
   
 ```java
   Awaitility.setDefaultTimeout(..)
