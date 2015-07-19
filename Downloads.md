@@ -3,6 +3,13 @@
 Google no longer accepts uploading of new binaries to the Google Code page so the files are now hosted at [https://bintray.com/johanhaleby/generic/awaitility Bintray]. 
 
 == Current direct downloads ==
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
 <table>
     <tr><th>File<th><th>Description</th></tr>
     <tr><td>[http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip awaitility-1.6.3.zip]</td><td>Awaitility Java DSL 1.6.3 (including javadocs and source)</td></tr>
