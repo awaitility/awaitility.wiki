@@ -1,6 +1,4 @@
-# Groovy API
-
-We have also added a Groovy API that allows you to write 
+Awaitility has a Groovy API that allows you to write 
 
 ```groovy
 await().until { numberOfReceivedMessages() > 3 }
