@@ -12,13 +12,13 @@ For Groovy documentation click [here](Groovy).
   1. [Advanced](#example-6---advanced)
   1. [Java 8](#example-7---java-8)
   1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
-1. Exception handling
-1. Deadlock detection
-1. Defaults
-1. Polling
-1. Condition Evaluation Listener
-1. Important
-1. Example of usage
+1. [Exception handling](#exception-handling)
+1. [Deadlock detection](#deadlock-detection)
+1. [Defaults](#defaults)
+1. [Polling](#polling)
+1. [Condition Evaluation Listener](#condition-evaluation-listener)
+1. [Important](#important)
+1. [Code Examples](#code---examples)
 
 # Static imports
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
@@ -228,7 +228,7 @@ Note that Awaitility 1.6.1 only support Hamcrest-based conditions but in 1.6.3 a
 Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
  
 
-# Example of usage
+# Code Examples
   1. [Awaitility test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/AwaitilityTest.java)
   2. [Field supplier test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingFieldSupplierTest.java)
   3. [Atomic test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingAtomicTest.java)
