@@ -1,4 +1,6 @@
 # Menu
 * [Getting Started](Getting_started)
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Downloads](Downloads)
+* [User manual](Usage)
+* [Groovy Support](Groovy)
+* [Scala Support](Scala)
