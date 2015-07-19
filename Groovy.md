@@ -1,4 +1,4 @@
-= Groovy API =
+# Groovy API
 
 We have also added a Groovy API that allows you to write 
 
@@ -21,7 +21,7 @@ class AwaitilityTraitTest implements AwaitilityTrait {
 }
 ```
 
-== Groovy 2.2 and below ==
+## Groovy 2.2 and below
 Extend or mixin the `AwaitilitySupport` class that is provided in the awaitility-groovy module. Example:
 
 ```groovy
@@ -37,7 +37,7 @@ class AwaitilitySupportTest {
 }
 ```
 
-== Use the following Maven dependency ==
+## Use the following Maven dependency
 
 ```xml
 <dependency>
@@ -47,7 +47,6 @@ class AwaitilitySupportTest {
 </dependency>
 ```
 
-= Example =
+# Example
 1. <a href="https://github.com/jayway/awaitility/blob/master/awaitility-groovy/src/test/groovy/com/jayway/awaitility/groovy/AwaitilityTraitTest.groovy">Groovy Trait Example</a>
-
 2. <a href="http://github.com/jayway/awaitility/blob/master/awaitility-groovy/src/test/groovy/com/jayway/awaitility/groovy/AwaitilitySupportTest.groovy">Groovy Mixin Example</a>
