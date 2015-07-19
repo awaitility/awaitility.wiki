@@ -18,7 +18,7 @@ For Groovy documentation click [here](Groovy).
 1. [Polling](#polling)
 1. [Condition Evaluation Listener](#condition-evaluation-listener)
 1. [Important](#important)
-1. [Code Examples](#code---examples)
+1. [Links and code examples](#links-and-code-examples)
 
 # Static imports
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
