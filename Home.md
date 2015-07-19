@@ -1,4 +1,4 @@
-Welcome to Awaitility
+![Awaitility](https://github.com/jayway/awaitility/raw/master/resources/Awaitility_logo_red_small.png "Awaitility")
 
 # Menu
 * [Getting Started](Getting_started)
