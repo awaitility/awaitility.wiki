@@ -62,7 +62,7 @@ By default Awaitility will wait for 10 seconds and if the size of the user respo
 await().atMost(5, SECONDS).until(newUserWasAdded());
 ```
 
-== Example 2 - Better reuse==
+## Example 2 - Better reuse
 
 Awaitility also supports splitting up the condition into a supplying and a matching part for better reuse. The example above can also be written as:
 
@@ -94,7 +94,7 @@ We now reuse the `userRepositorySize` supplier and simply update the Hamcrest ma
 await().until( userRepositorySize(), equalTo(3) );
 ```
 
-==Example 3 - Proxy based conditions ==
+## Example 3 - Proxy based conditions
 It's also possible to achieve the same result by building up the supplier part using a proxy:
 
 ```java
@@ -103,7 +103,7 @@ await().untilCall( to(userRepository).size(), equalTo(3) );
 
 `to` is method in Awaitility which you can use to define the suppling part inline in the await statement. Thus you don't need to create a `Callable` yourself since it's done for you. Which option you like best depends on the use case and readability.
 
-==Example 4 - Fields == 
+## Example 4 - Fields
 You can also build the suppling part by referring to a field. E.g:
 
 ```java
@@ -122,9 +122,9 @@ or:
 await().until( fieldIn(object).ofType(int.class).andAnnotatedWith(MyAnnotation.class), equalTo(2) );
 ```
 
-==Example 5 - Atomic==
+## Example 5 - Atomic
 
-If you're using [http://download.oracle.com/javase/1,5.0/docs/api/java/util/concurrent/atomic/package-summary.html Atomic] structures Awaitility provides a simple way to wait until they match a specific value:
+If you're using [Atomic](http://download.oracle.com/javase/1,5.0/docs/api/java/util/concurrent/atomic/package-summary.html) structures Awaitility provides a simple way to wait until they match a specific value:
 
 ```java
 AtomicInteger atomic = new AtomicInteger(0);
@@ -140,14 +140,14 @@ AtomicBoolean atomic = new AtomicBoolean(false);
 await().untilTrue(atomic);
 ```
 
-==Example 6 - Advanced==
+## Example 6 - Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
 ```java  
 with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
             customerStatus(), equalTo(REGISTERED));
 ```
 
-== Example 7 - Java 8 ==
+## Example 7 - Java 8
 If you're using Java 8 you can also use lambda expressions in your conditions:
 
 ```java
@@ -169,7 +169,7 @@ await().atMost(5, SECONDS).until(userRepository::size, is(1));
 
 For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-assertj-support-in-awaitility-1-6-0/">Jayway team blog</a>. 
 
-== Example 8 - Using AssertJ or Fest Assert ==
+## Example 8 - Using AssertJ or Fest Assert
 
 Starting from version 1.6.3 you can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or <a href="https://code.google.com/p/fest/">Fest Assert</a> as an alternative to Hamcrest (it's actually possible to use any third party library that throws exception on error). For example:
 
@@ -177,14 +177,14 @@ Starting from version 1.6.3 you can use <a href="http://joel-costigliola.github.
 await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
 ```
 
-= Exception handling =
+# Exception handling
 By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
-= Deadlock detection =
+# Deadlock detection
 Awaitility 1.6.3 automatically detect deadlocks and associates the cause of the [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/ConditionTimeoutException.html ConditionTimeoutException]  with a [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
 
-= Defaults =
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/ConditionTimeoutException.html ConditionTimeoutException] if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
+# Defaults
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://www.javadoc.io/doc/com.jayway.awaitility/awaitility/1.6.3/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
   
 ```java
   Awaitility.setDefaultTimeout(..)
@@ -194,12 +194,12 @@ If you don't specify any timeout Awaitility will wait for 10 seconds and then th
   
 You can also reset back to the default values using `Awaitility.reset()`.
 
-= Polling = 
+# Polling 
 Awaitility starts to check if the specified condition (the one you create using the Awaitility DSL) matches for the first time after a "poll delay" (the initial delay before the polling begins). By default Awaitility uses the same poll delay as poll interval which means that it checks the condition periodically first after the given poll delay, and subsequently with the given poll interval; that is conditions are checked after pollDelay then pollDelay+pollInterval, then pollDelay + 2 pollInterval, and so on. If you change the poll interval the poll delay will also change to match the specified poll interval _unless_ you've specified a poll delay explicitly.
 <br/>
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
-= Condition Evaluation Listener =
+# Condition Evaluation Listener
 Awaitility 1.6.1 introduced the concept of <a href="http://awaitility.googlecode.com/svn/tags/1.6.3/apidocs/com/jayway/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
 ```java
 with().
@@ -224,12 +224,12 @@ with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
 
 Note that Awaitility 1.6.1 only support Hamcrest-based conditions but in 1.6.3 and above all condition types work.
 
-= Important =
+# Important
 Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
  
 
-= Example of usage = 
-  # [http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/AwaitilityTest.java Awaitility test case]
-  # [http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingFieldSupplierTest.java Field supplier test case]
-  # [http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingAtomicTest.java Atomic test case]
-  # [http://awaitility.googlecode.com/files/awaitility-khelg-2011.pdf Presentation] from [http://www.jayway.com Jayway]'s KHelg 2011
+# Example of usage
+  1. [Awaitility test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/AwaitilityTest.java)
+  2. [Field supplier test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingFieldSupplierTest.java)
+  3. [Atomic test case](http://github.com/jayway/awaitility/blob/master/awaitility/src/test/java/com/jayway/awaitility/UsingAtomicTest.java)
+  4. [Presentation](http://awaitility.googlecode.com/files/awaitility-khelg-2011.pdf) from [Jayway](http://www.jayway.com)'s KHelg 2011
