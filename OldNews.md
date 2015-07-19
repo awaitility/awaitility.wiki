@@ -5,7 +5,7 @@
   * 2012-02-14: Awaitility was presented at [JFokus](http://www.jfokus.se/jfokus/).
   * 2012-02-13: [Awaitility 1.3.4](http://awaitility.googlecode.com/files/awaitility-1.3.4.zip) is released. See [change log](http://github.com/jayway/awaitility/raw/master/changelog.txt) for details. 
   * 2011-11-16: Awaitility was [presented](http://www.devoxx.com/display/DV11/Quickie+Day+3) at [Devoxx 2011](http://www.devoxx.com/display/DV11/Home) in Antwerp.
-  * 2011-09-22: [Awaitility 1.3.3](http://awaitility.googlecode.com/files/awaitility-1.3.3.zip) is released with better support for [http://code.google.com/p/awaitility/wiki/Usage#example-5--atomic-atomic-data-structures].
+  * 2011-09-22: [Awaitility 1.3.3](http://awaitility.googlecode.com/files/awaitility-1.3.3.zip) is released with better support for [Atomic data structures](Usage#example-5--atomic).
   * 2011-04-03: [http://awaitility.googlecode.com/files/awaitility-1.3.2.zip Awaitility 1.3.2] is released with a few bugs fixes and smaller improvements. See [http://github.com/jayway/awaitility/raw/master/changelog.txt change log] for details. 
   * 2011-04-03: Presentation from [http://www.jayway.com Jayway]'s K-Helg is [http://awaitility.googlecode.com/files/awaitility-khelg-2011.pdf online].
   * 2010-11-14: [http://awaitility.googlecode.com/files/awaitility-1.3.1.zip Awaitility 1.3.1] is released with [Groovy Groovy] support. See [http://github.com/jayway/awaitility/raw/master/changelog.txt change log] for details.
