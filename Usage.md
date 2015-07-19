@@ -7,8 +7,8 @@ For Groovy documentation click [here](Groovy).
   1. [Simple](#example-1---simple)
   1. [Better reuse](#example-2---better-reuse)
   1. [Proxy based conditions](#example-3---proxy-based-conditions)
-  1. Example 4 - Fields
-  1. Example 5 - Atomic
+  1. [Fields](#example-4---fields)
+  1. [Atomic](#example-5---atomic)
   1. Example 6 - Advanced
   1. Example 7 - Java 8
   1. Example 8 - Using AssertJ or Fest Assert
