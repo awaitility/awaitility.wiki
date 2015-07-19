@@ -1,14 +1,14 @@
 = Downloads =
 
-Google no longer accepts uploading of new binaries to the Google Code page so the files are now hosted at [https://bintray.com/johanhaleby/generic/awaitility Bintray]. 
+Google no longer accepts uploading of new binaries to the Google Code page so the files are now hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility">Bintray</a>. 
 
 == Current direct downloads ==
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| File        | Description   |
+| ----------- |---------------|
+| col 3 is      | right-aligned |
+| col 2 is      | centered      |
+| zebra stripes | are neat      |
 
 <table>
     <tr><th>File<th><th>Description</th></tr>
