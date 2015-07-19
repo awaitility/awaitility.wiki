@@ -6,7 +6,7 @@ For Groovy documentation click [here](Groovy).
 1. [Usage examples](#usage-examples)
   1. [Simple](#example-1---simple)
   1. [Better reuse](#example-2---better-reuse)
-  1. Example 3 - Proxy based conditions
+  1. [Proxy based conditions](#example-3---proxy-based-conditions)
   1. Example 4 - Fields
   1. Example 5 - Atomic
   1. Example 6 - Advanced
