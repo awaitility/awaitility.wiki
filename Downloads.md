@@ -6,7 +6,7 @@ Google no longer accepts uploading of new binaries to the Google Code page so th
 
 | File        | Description   |
 | ----------- |---------------|
-| col 3 is      | right-aligned |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">awaitility-1.6.3.zip</a>      | Awaitility Java DSL 1.6.3 (including javadocs and source) |
 | col 2 is      | centered      |
 | zebra stripes | are neat      |
 
