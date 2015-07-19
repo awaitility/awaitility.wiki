@@ -1,5 +1,3 @@
-= How to release =
-
   # Update the change log indicating the date of the release
   # Switch to Java 8
   # Run `mvn release:prepare -Prelease`
