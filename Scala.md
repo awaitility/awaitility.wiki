@@ -34,5 +34,5 @@ Use the following Maven dependency:
 </dependency>
 ```
 
-= Example =
+# Example
 * [Scala example](http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala)
