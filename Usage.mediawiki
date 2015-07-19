@@ -1,8 +1,5 @@
-  * For Scala documentation click [Scala here].
-  * For Groovy documentation click [Groovy here].
-
-*Table of contents*
-
+For Scala documentation click [Scala here].
+For Groovy documentation click [Groovy here].
 
 = Static imports =
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
