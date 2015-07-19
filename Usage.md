@@ -4,8 +4,8 @@ For Groovy documentation click [here](Groovy).
 # Contents
 1. [Static imports](#static-imports)
 1. [Usage examples](#usage-examples)
-  1. Simple (#example-1---simple)
-  1. Example 2 - Better reuse
+  1. [Simple](#example-1---simple)
+  1. [Better reuse](#example-2---better-reuse)
   1. Example 3 - Proxy based conditions
   1. Example 4 - Fields
   1. Example 5 - Atomic
