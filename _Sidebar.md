@@ -1,4 +1,3 @@
-# Menu
 * [Getting Started](Getting_started)
 * [Downloads](Downloads)
 * [User manual](Usage)
