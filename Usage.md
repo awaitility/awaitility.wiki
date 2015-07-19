@@ -3,9 +3,8 @@ For Groovy documentation click [here](Groovy).
 
 # Contents
 1. [Static imports](#static-imports)
-1. Usage examples
-1. Examples
-  1. Example 1 - Simple
+1. [Usage examples](#usage-examples)
+  1. Simple (#example-1---simple)
   1. Example 2 - Better reuse
   1. Example 3 - Proxy based conditions
   1. Example 4 - Fields
@@ -23,12 +22,12 @@ For Groovy documentation click [here](Groovy).
 
 # Static imports
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
-  # `com.jayway.awaitility.Awaitility.*`
+  * `com.jayway.awaitility.Awaitility.*`
 It may also be useful to import these methods:
-  # `com.jayway.awaitility.Duration.*`
-  # `java.util.concurrent.TimeUnit.*`
-  # `org.hamcrest.Matchers.*`
-  # `org.junit.Assert.*`
+  * `com.jayway.awaitility.Duration.*`
+  * `java.util.concurrent.TimeUnit.*`
+  * `org.hamcrest.Matchers.*`
+  * `org.junit.Assert.*`
 
 # Usage examples
 
