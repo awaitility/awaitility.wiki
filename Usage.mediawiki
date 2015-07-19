@@ -3,7 +3,6 @@
 
 *Table of contents*
 
-<wiki:toc max_depth="2" />
 
 = Static imports =
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
