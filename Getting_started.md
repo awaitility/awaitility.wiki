@@ -62,7 +62,7 @@ compile 'com.jayway.awaitility:awaitility-groovy:1.6.3'
 ```
 
 ## Non-Maven / Gradle users
-Download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">Awaitility</a> and put it in your class-path. You may also need to download the <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip">third-party dependencies</a> and put them in your classpath as well. Scala users must also download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip">awaitility-scala</a> and Groovy users must download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip">awaitility-groovy</a>.
+[Download](Downloads) <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.6.3.zip">Awaitility</a> and put it in your class-path. You may also need to download the <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip">third-party dependencies</a> and put them in your classpath as well. Scala users must also download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.6.3.zip">awaitility-scala</a> and Groovy users must download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.6.3.zip">awaitility-groovy</a>.
 
 # Documentation
 When you've successfully downloaded and configured Awaitility in your classpath please refer to the [user guide](Usage) for examples.
