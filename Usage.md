@@ -12,6 +12,7 @@ For Groovy documentation click [here](Groovy).
   1. [Advanced](#example-6---advanced)
   1. [Java 8](#example-7---java-8)
   1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
+  1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -177,8 +178,34 @@ Starting from version 1.6.0 you can use <a href="http://joel-costigliola.github.
 await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
 ```
 
+## Example 9 - Ignoring Exceptions
+As of Awaitility 1.6.5 you can choose to ignore exceptions while evaluating a condition. This is useful if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown SocketUtils. For example:
+
+```java
+given().ignoreExceptions().await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
+```
+
+This instruct Awaitility to ignore all caught exceptions during condition evaluation. Exceptions will be treated as evaluating to false. The test will not fail (unless it times out) upon an exception matching the supplied exception type. You can also ignore specific exceptions:
+
+```java
+given().ignoreException(IllegalStateException.class).await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
+```
+
+or using a Hamcrest matcher:
+
+```java
+given().ignoreExceptionsMatching(instanceOf(RuntimeException.class)).await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
+```
+or a predicate (Java 8):
+
+```java
+given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find an available")).await().until(something());
+```
+
 # Exception handling
 By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
+
+You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
 # Deadlock detection
 Awaitility 1.6.5 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [http://awaitility.googlecode.com/svn/tags/1.6.5/apidocs/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
