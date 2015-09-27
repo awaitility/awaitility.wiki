@@ -249,7 +249,7 @@ There's a built-in `ConditionEvaluationListener` for logging called <a href="htt
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
 ```
 
-Note that Awaitility 1.6.1 only support Hamcrest-based conditions but in 1.6.5 and above all condition types work.
+Note that Awaitility 1.6.1 only support Hamcrest-based conditions but in 1.6.2 and above all condition types work.
 
 # Important
 Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
