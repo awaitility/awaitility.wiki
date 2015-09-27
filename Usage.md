@@ -208,7 +208,7 @@ By default Awaitility catches uncaught exceptions in all threads and propagates 
 You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
 # Deadlock detection
-Awaitility 1.6.5 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [http://awaitility.googlecode.com/svn/tags/1.6.5/apidocs/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
+Awaitility 1.6.5 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/DeadlockException.html DeadlockException]. The `DeadlockException` contains information on what threads are causing the deadlock.
 
 # Defaults
 If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
@@ -227,7 +227,7 @@ Awaitility starts to check if the specified condition (the one you create using 
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
 # Condition Evaluation Listener
-Awaitility 1.6.1 introduced the concept of <a href="http://awaitility.googlecode.com/svn/tags/1.6.5/apidocs/com/jayway/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
+Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
 ```java
 with().
          conditionEvaluationListener(condition -> System.out.printf("%s (elapsed time %dms, remaining time %dms)\n", condition.getDescription(), condition.getElapsedTimeInMS(), condition.getRemainingTimeInMS())).
@@ -243,7 +243,7 @@ will print the following to the console:
     com.jayway.awaitility.AwaitilityJava8Test$CountDown reached its end value of (<0> or a value less than <0>) (elapsed time 610ms, remaining time 1390ms)
 ```
 
-There's a built-in `ConditionEvaluationListener` for logging called <a href="http://awaitility.googlecode.com/svn/tags/1.6.5/apidocs/com/jayway/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
+There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
 
 ```java
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
