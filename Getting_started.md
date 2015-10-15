@@ -14,7 +14,7 @@ Maven:
 
 Gradle:
 ```groovy
-compile 'com.jayway.awaitility:awaitility:1.6.5'
+testCompile 'com.jayway.awaitility:awaitility:1.6.5'
 ```
 
 ## Scala DSL
@@ -35,7 +35,7 @@ val awaitility-scala = "com.jayway.awaitility" % "awaitility-scala" % "1.6.5"
 
 Gradle:
 ```groovy
-compile 'com.jayway.awaitility:awaitility-scala:1.6.5'
+testCompile 'com.jayway.awaitility:awaitility-scala:1.6.5'
 ```
 
 ## Groovy DSL
@@ -58,7 +58,7 @@ Grapes:
 
 Gradle:
 ```groovy
-compile 'com.jayway.awaitility:awaitility-groovy:1.6.5'
+testCompile 'com.jayway.awaitility:awaitility-groovy:1.6.5'
 ```
 
 ## Non-Maven / Gradle users
