@@ -263,6 +263,8 @@ Note that since Awaitility uses polling to verify that a condition matches it's 
 
 Also note that [Duration.ZERO](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatible reasons.
 
+Have a look at [this blog](http://code.haleby.se/2015/11/27/non-fixed-poll-intervals-in-awaitility/) for additional details.
+
 ## Fixed Poll Interval
 This is the default poll interval mechanism of Awaitilty. When using the DSL in the normal way such as:
 
