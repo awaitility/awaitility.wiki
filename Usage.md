@@ -57,7 +57,7 @@ private Callable<Boolean> newUserIsAdded() {
 }
 ```
 
-By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
+By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
 
 ```java
 await().atMost(5, SECONDS).until(newUserWasAdded());
@@ -179,7 +179,7 @@ await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isE
 ```
 
 ## Example 9 - Ignoring Exceptions
-As of Awaitility 1.6.5 you can choose to ignore exceptions while evaluating a condition. This is useful if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown by `SocketUtils`. For example:
+As of Awaitility 1.7.0 you can choose to ignore exceptions while evaluating a condition. This is useful if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown by `SocketUtils`. For example:
 
 ```java
 given().ignoreExceptions().await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
@@ -208,10 +208,10 @@ By default Awaitility catches uncaught exceptions in all threads and propagates 
 You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
 # Deadlock detection
-Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
+Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
 
 # Defaults
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
   
 ```java
   Awaitility.setDefaultTimeout(..)
@@ -227,7 +227,7 @@ Awaitility starts to check if the specified condition (the one you create using 
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
 # Condition Evaluation Listener
-Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
+Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
 ```java
 with().
          conditionEvaluationListener(condition -> System.out.printf("%s (elapsed time %dms, remaining time %dms)\n", condition.getDescription(), condition.getElapsedTimeInMS(), condition.getRemainingTimeInMS())).
@@ -243,7 +243,7 @@ will print the following to the console:
     com.jayway.awaitility.AwaitilityJava8Test$CountDown reached its end value of (<0> or a value less than <0>) (elapsed time 610ms, remaining time 1390ms)
 ```
 
-There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.6.5/com/jayway/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
+There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
 
 ```java
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
