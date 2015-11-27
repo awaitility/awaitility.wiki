@@ -152,6 +152,8 @@ with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLIS
             customerStatus(), equalTo(REGISTERED));
 ```
 
+To use a non-fixed poll interval refer to the [poll interval](#polling) documentation.
+
 ## Example 7 - Java 8
 If you're using Java 8 you can also use lambda expressions in your conditions:
 
