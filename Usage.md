@@ -244,13 +244,13 @@ Awaitility will use a [FixedPollInterval](http://static.javadoc.io/com.jayway.aw
 
 ## Fibonacci Poll Interval
 
-The `FibonacciPollInterval` allows you to wait 
+The [FibonacciPollInterval](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/pollinterval/FibonacciPollInterval.html) generates a non-linear poll interval based on the fibonacci sequence. Usage example:
 
 ```java
 with().pollInterval(fibonacci()).await().until(..);
 ```
 
-where `fibonacci` is statically imported from `com.jayway.awaitility.pollinterval.FibonacciPollInterval`. This will generate a poll interval of `1, 1, 2, 3, 5, 8, 13, ..` milliseconds. You can configure the timeunit to use for example seconds instead:
+where `fibonacci` is statically imported from `com.jayway.awaitility.pollinterval.FibonacciPollInterval`. This will generate a poll interval of `1, 1, 2, 3, 5, 8, 13, ..` milliseconds. You can configure the time unit to use, for example seconds instead of milliseconds:
 
 ```java
 with().pollInterval(fibonacci(TimeUnit.SECONDS)).await().until(..);
