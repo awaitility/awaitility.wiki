@@ -333,7 +333,7 @@ Awaitility provides a [Duration](http://static.javadoc.io/com.jayway.awaitility/
 ```java
 new Duration(5, SECONDS).plus(17, MILLISECONDS);
 ```
-which will return a new Duration of 5017 milliseconds. Note that Durations are immutable so calling `plus` will return a new instance. 
+which will return a new Duration of 5017 milliseconds. Note that Durations are immutable so calling `plus` will return a new instance. This is mainly useful when working with non-fixed [poll intervals](#polling).
 
 # Important
 Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
