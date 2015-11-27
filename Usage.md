@@ -13,6 +13,7 @@ For Groovy documentation click [here](Groovy).
   1. [Java 8](#example-7---java-8)
   1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
+  1. [Checked exceptions in Runnable lambda expressions](#checked-exceptions-in-runnable-lambda-expressions)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -174,7 +175,6 @@ Or a combination of method references and Hamcrest matchers:
 await().atMost(5, SECONDS).until(userRepository::size, is(1));
 ```
 
-
 For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-assertj-support-in-awaitility-1-6-0/">Jayway team blog</a>. 
 
 ## Example 8 - Using AssertJ or Fest Assert
@@ -209,6 +209,33 @@ or a predicate (Java 8):
 given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find an available")).await().until(something());
 ```
 
+## Example 10 - Checked exceptions in Runnable lambda expressions
+
+A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
+
+```java
+public void waitUntilCompleted() throws Exception { ... }
+```
+
+that may throw an exception you have to catch this exception when using lambda expressions:
+
+```java
+await().until(() -> {
+   try {
+      waitUntilCompleted();
+   } catch(Exception e) {
+     // Handle exception
+   }
+});
+```
+
+This is very verbose so Awaitility 1.7.0 introduces a helper method called `matches` that can be statically imported from the `com.jayway.awaitility.Awaitility` class. Wrapping the lambda expression in this function allows you to do:
+
+```java
+await().until(matches(() -> waitUntilCompleted()));
+```
+
+which significantly reduces the boiler-plate code and improves readability.
 # Exception handling
 By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
