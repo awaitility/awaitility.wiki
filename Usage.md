@@ -217,7 +217,7 @@ A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So
 public void waitUntilCompleted() throws Exception { ... }
 ```
 
-that may throw an exception you have to catch this exception when using lambda expressions:
+that may throw an exception, you also have to catch this exception when using lambda expressions:
 
 ```java
 await().until(() -> {
