@@ -1,5 +1,21 @@
 # Release Notes 2.0.0
 
+## Highlights
+
+* Added atLeast support, for example:
+  
+  ```java
+  await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
+  ```
+  
+  Big thanks to Oleksii for helping out.
+* Updates to the groovy module. `org.awaitility.groovy.AwailitySupport`, `org.awaitility.groovy.AwaitilityGroovyBridge` and `org.awaitility.groovy.AwaitilityTrait` have been deprecated.  The reason is that both `AwaitilitySupport` and `AwaitilityTrait` have big flaws. When not used for one test class, these test cases might or might not fail, depending on execution order. For this an `AwaitilityExtensionModule` has been created which automatically adds a new method until(Closure) to the ConditionFactory. So with Groovy 2 and above, there is effectively no need any more to use `AwaitilitySupport`, `AwaitilityTrait` or `AwaitilityGroovyBridge`. All you need to do is add `awaitility-groovy` to your classpath and you are good. Big thanks to Tobias Schulte for pull request.
+* Improved Scala support. Previously only boolean expressions could be passed to `until` in Scala but now you can pass any supported type. For example you can now use assertj conditions:
+
+   ```scala
+   await until { assertThat(c1.count() + c2.count(),  is(6)) }
+   ```
+
 ## Backward incompatible changes
 * Awaitility now requires Java 6 (Java 5 was previously required)
 * The package name has been changed to `org.awaitility` from `com.jayway.awaitility`. A simple search-and-replace should be enough when upgrading.
@@ -22,18 +38,6 @@
       <version>${awaitility.version}</version>
   </dependency>
   ```
-
-
-`Awaitility.callTo` has been renamed to `Awaitility.to` which should be used together with the new `untilCall` method. I.e. instead of writing:
-
-```java
-await().until( callTo(myObject).myMethod(), equalTo(2) ); // Syntax up until Awaitility 1.2.1
-```
-you write 
-
-```java
-await().untilCall( to(myObject).myMethod(), equalTo(2) ); // Syntax Awaitility 
-```
 
 ## Other notable changes
 * Awaitility now supports field suppliers using the new `fieldIn` construct, e.g.:
