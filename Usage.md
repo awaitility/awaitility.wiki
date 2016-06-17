@@ -247,7 +247,7 @@ Since version 2.0.0 you can instruct Awaitility wait *at least* a certain amount
 await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 ```
 
-In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that condition shouldn't be completed earlier than the specified duration.
+In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that the condition shouldn't be completed earlier than the specified duration.
 
 # Exception handling
 By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
