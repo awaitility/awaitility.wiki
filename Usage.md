@@ -241,7 +241,7 @@ which significantly reduces the boiler-plate code and improves readability.
 
 ## Example 11 - At Least
 
-Since version 2.0.0 you can instruct Awaitility wait *at least* a certain amount of time. For example:
+As of version 2.0.0 you can instruct Awaitility wait *at least* a certain amount of time. For example:
 
 ```java
 await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
