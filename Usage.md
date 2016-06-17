@@ -15,7 +15,7 @@ For Groovy documentation click [here](Groovy).
   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-
 expressions)
-  1. [At least](#example-11--at-least)
+  1. [At Least](#example-11--at-least)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -243,7 +243,7 @@ By default Awaitility catches uncaught exceptions in all threads and propagates 
 
 You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
-## Example 12 - At Least
+## Example 11 - At Least
 
 Since version 2.0.0 you can instruct Awaitility wait *at least* a certain time. For example:
 
