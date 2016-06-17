@@ -28,11 +28,11 @@ Use the following Maven dependency:
 
 ```xml
 <dependency>
-    <groupId>com.jayway.awaitility</groupId>
+    <groupId>org.awaitility</groupId>
     <artifactId>awaitility-scala</artifactId>
     <version>${awaitility.version}</version>
 </dependency>
 ```
 
 ## Example
-* [Scala example](http://github.com/jayway/awaitility/blob/master/awaitility-scala/src/test/scala/com/jayway/awaitility/scala/AwaitilitySupportTest.scala)
+* [Scala example](http://github.com/awaitility/awaitility/blob/master/awaitility-scala/src/test/scala/org/awaitility/scala/AwaitilitySupportTest.scala)
