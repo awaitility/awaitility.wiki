@@ -4,9 +4,9 @@ Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility"
 
 | File        | Description   |
 | ----------- |---------------|
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-1.7.0.zip">awaitility-1.7.0.zip</a> | Awaitility Java DSL 1.7.0 (including javadocs and source) |
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-1.7.0.zip">awaitility-groovy-1.7.0.zip</a> | Awaitility Groovy DSL 1.7.0 (including javadocs and source, requires Java DSL) |
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-1.7.0.zip">awaitility-scala-1.7.0.zip</a> | Awaitility Scala DSL 1.7.0 (including javadocs and source, requires Java DSL) |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-2.0.0.zip">awaitility-2.0.0.zip</a> | Awaitility Java DSL 2.0.0 (including javadocs and source) |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-2.0.0.zip">awaitility-groovy-2.0.0.zip</a> | Awaitility Groovy DSL 2.0.0 (including javadocs and source, requires Java DSL) |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-2.0.0.zip">awaitility-scala-2.0.0.zip</a> | Awaitility Scala DSL 2.0.0 (including javadocs and source, requires Java DSL) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip">awaitility-dependencies.zip</a> | Awaitility Java third-party dependencies (required) |
 | <a href="https://code.google.com/p/awaitility/downloads/detail?name=awaitility-jfokus-2012.pdf">awaitility-jfokus-2012.pdf</a> | Presentation from JFokus 2012|
 
