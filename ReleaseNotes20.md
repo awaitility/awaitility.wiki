@@ -40,15 +40,5 @@
   </dependency>
   ```
 
-## Other notable changes
-* Awaitility now supports field suppliers using the new `fieldIn` construct, e.g.:
-```java
-await().until(fieldIn(myObject).ofType(int.class), equalTo(
-```
-* Awaitility now has [Scala](Scala) support:
-```scala
-await until { myObject.myMethod == 2 }
-```
-
 ## Minor changes
-Refer to the [change log](http://github.com/jayway/awaitility/raw/master/changelog.txt).
+Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
