@@ -15,7 +15,7 @@ For Groovy documentation click [here](Groovy).
   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-
 expressions)
-  1. [At Least](#example-11--at-least)
+  1. [At Least](#example-11---at-least)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -238,10 +238,6 @@ await().until(matches(() -> waitUntilCompleted()));
 ```
 
 which significantly reduces the boiler-plate code and improves readability.
-# Exception handling
-By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
-
-You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
 ## Example 11 - At Least
 
@@ -252,6 +248,11 @@ await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 ```
 
 In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that condition shouldn't be completed earlier than the specified duration.
+
+# Exception handling
+By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
+
+You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
 
 # Deadlock detection
 Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/com.jayway.awaitility/awaitility/1.7.0/com/jayway/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
