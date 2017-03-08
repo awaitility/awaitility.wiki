@@ -273,7 +273,7 @@ Awaitility 1.7.0 introduced non-fixed poll intervals complementary to the fixed 
 
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
-Also note that [Duration.ZERO](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatible reasons.
+Also note that [Duration.ZERO](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatibility reasons.
 
 Have a look at [this blog](http://code.haleby.se/2015/11/27/non-fixed-poll-intervals-in-awaitility/) for additional details.
 
