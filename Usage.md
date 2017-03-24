@@ -381,7 +381,7 @@ Awaitility does nothing to ensure thread safety or thread synchronization! This 
  
 
 # Links and code examples
-  1. [Awaitility test case](http://github.org/awaitility/blob/master/awaitility/src/test/java/org/awaitility/AwaitilityTest.java)
-  2. [Field supplier test case](http://github.org/awaitility/blob/master/awaitility/src/test/java/org/awaitility/UsingFieldSupplierTest.java)
-  3. [Atomic test case](http://github.org/awaitility/blob/master/awaitility/src/test/java/org/awaitility/UsingAtomicTest.java)
+  1. [Awaitility test case](http://github.org/awaitility/awaitility/blob/master/awaitility/src/test/java/org/awaitility/AwaitilityTest.java)
+  2. [Field supplier test case](http://github.org/awaitility/awaitility/blob/master/awaitility/src/test/java/org/awaitility/UsingFieldSupplierTest.java)
+  3. [Atomic test case](https://github.com/awaitility/awaitility/blob/master/awaitility/src/test/java/org/awaitility/UsingAtomicTest.java)
   4. [Presentation](http://awaitility.googlecode.com/files/awaitility-khelg-2011.pdf) from [Jayway](http://www.jayway.com)'s KHelg 2011
