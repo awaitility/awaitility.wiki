@@ -31,7 +31,9 @@ For Groovy documentation click [here](Groovy).
 # Static imports
 In order to use Awaitility effectively it's recommended to statically import the following methods from the Awaitility framework:
   * `org.awaitility.Awaitility.*`
+
 It may also be useful to import these methods:
+
   * `org.awaitility.Duration.*`
   * `java.util.concurrent.TimeUnit.*`
   * `org.hamcrest.Matchers.*`
