@@ -63,6 +63,7 @@
     ```
 * Removed `org.awaitility.Awaitility#matches` method since it's no longer needed
 * Removed most public constructors in `org.awaitility.core.ConditionFactory` since they shouldn't be used
+* Moved inner class `org.awaitility.pollinterval.IterativePollInterval.Function` to `org.awaitility.core.Function` and changed it to use generics for input and output
 
 ## Minor changes
 Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
