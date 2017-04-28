@@ -62,6 +62,7 @@
         }).until(..);
     ```
 * Removed `org.awaitility.Awaitility#matches` method since it's no longer needed
+* Removed most public constructors in `org.awaitility.core.ConditionFactory` since they shouldn't be used
 
 ## Minor changes
 Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
