@@ -15,7 +15,7 @@ For Groovy documentation click [here](Groovy).
   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
   1. [At Least](#example-11---at-least)
-  1. [Thread Handling](#example-12---thread-handling)
+1. [Thread Handling](#thread-handling)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -282,12 +282,7 @@ await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 
 In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that the condition shouldn't be completed earlier than the specified duration.
 
-# Exception handling
-By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
-
-You can choose to ignore certain exceptions or throwables, see [here](#example-9---ignoring-exceptions).
-
-## Example 12 - Thread Handling
+# Thread Handling
 
 Awaitility 3.0.0 introduced a more fine-grained way for configuring how Awaitility uses threads. This is done by suppling a Thread (supplier) or `ExecutorService` that will be used when Awaility polls the condition. Note that this is an advanced feature and should be used sparingly. For example:
 
@@ -311,6 +306,12 @@ with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
 ```
 
 This is an advanced feature and you should be careful when combining "pollInSameThread" with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
+
+
+# Exception handling
+By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
+
+You can choose to ignore certain exceptions or throwables, see [here](#example-9---ignoring-exceptions).
 
 # Deadlock detection
 Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
