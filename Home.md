@@ -4,6 +4,6 @@
 * [Getting Started](Getting_started)
 * [Downloads](Downloads)
 * [Usage Guide](Usage)
-* [Release Notes](Release_Notes) ([Changelog](https://github.com/awaitility/awaitility/raw/master/changelog.txt))
+* [Release Notes](Release-Notes) ([Changelog](https://github.com/awaitility/awaitility/raw/master/changelog.txt))
 * [Groovy Support](Groovy)
 * [Scala Support](Scala)
