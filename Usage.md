@@ -299,7 +299,7 @@ given().pollExecutorService(es).await().atMost(1000, MILLISECONDS).until(..);
 
 This is useful for example if you need to wait for conditions that poll a [ThreadLocal](https://docs.oracle.com/javase/7/docs/api/java/lang/ThreadLocal.html) variable. 
 
-In some situations it's important to instruct Awaitility to use the same thread as the test case that starts Awaitility. For this reason Awaitility 3.0.0 introduced the [pollInSameThread](http://static.javadoc.io/org.awaitility/awaitility/3.0.0-rc3/org/awaitility/core/ConditionFactory.html#pollInSameThread--) method:
+In some situations it's important to be able to instruct Awaitility to use the same thread as the test case that starts Awaitility. For this reason Awaitility 3.0.0 introduced the [pollInSameThread](http://static.javadoc.io/org.awaitility/awaitility/3.0.0-rc3/org/awaitility/core/ConditionFactory.html#pollInSameThread--) method:
 
 ```java
 with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
