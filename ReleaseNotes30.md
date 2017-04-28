@@ -6,7 +6,7 @@
 * Moved [proxy](https://github.com/awaitility/awaitility/wiki/Usage#example-3---proxy-based-conditions) creation to a new project called "awaitility-proxy" which you have to depend on in addition to `awaitility` if you want to make use of this functionality. This means that Awaitility can be smaller for most users who are using Java 8 and doesn't require proxy conditions due to lambda expressions (see [backward incompatible changes](#backward-incompatible-changes) for more info).
 * Migrated from CgLib to ByteBuddy for class proxies
 * Catching throwable instead of exception in poll-scheduling thread
-* Added root cause to ConditionTimeoutException when applicable so that one can more easily distinguish find where an error occurred (issue 67)
+* Added root cause to ConditionTimeoutException when applicable so that one can more easily distinguish where an error occurred (issue 67)
 * Removed the need for the Awaitility poll scheduling thread which means that Awaitility only uses one thread by default
 * Added ability to specify the executor service or thread to be used to perform condition evaluations (polling) by using `ConditionFactory#pollThread` or `ConditionFactory#pollExecutorService`, for example:
 
