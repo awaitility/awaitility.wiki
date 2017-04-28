@@ -26,8 +26,7 @@
 
 
 ## Backward incompatible changes
-* The `untilAsserted` method (previously `until(Runnable)`) no longer takes a `Runnable` as argument but rather a `ThrowingRunnable` which allows the runnable to throw checked exceptions. This shouldn't be a problem in most cases.
-  This is backward incompatible only if you've supplied an explicit instance of Runnable to the function. If using Java 8 lambda expressions then nothing should change.
+* The `untilAsserted` method (previously `until(Runnable)`) no longer takes a `Runnable` as argument but rather a `ThrowingRunnable` which allows the runnable to throw checked exceptions. This is backward incompatible only if you've supplied an explicit instance of Runnable to the function. If using Java 8 lambda expressions then nothing should change.
 * Moved [proxy](Usage#example-3---proxy-based-conditions) creation to a new project called "awaitility-proxy". This means that if you need to use proxies depend on this project:
 
     ```xml
