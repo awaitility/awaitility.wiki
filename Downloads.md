@@ -12,4 +12,4 @@ Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility"
 | <a href="https://code.google.com/p/awaitility/downloads/detail?name=awaitility-jfokus-2012.pdf">awaitility-jfokus-2012.pdf</a> | Presentation from JFokus 2012|
 
 ## Legacy versions
-Go to [Bintray](https://bintray.com/johanhaleby/generic/awaitility) for 2.x dependencies. If you're looking for legacy versions of Awaitility (version 1.4.0 and below) have a look in the old  <a href="https://code.google.com/p/awaitility/downloads/list?can=1&q=&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount">download page</a>.
+Go to [Bintray](https://bintray.com/johanhaleby/generic/awaitility) for older versions of Awaitility.
