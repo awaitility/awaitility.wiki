@@ -8,7 +8,7 @@ Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility"
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-proxy-3.0.0.zip">awaitility-proxy-3.0.0.zip</a> | Awaitility [Proxy](Usage#example-3---proxy-based-conditions) support for 3.0.0 (including javadocs and source) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-3.0.0.zip">awaitility-groovy-3.0.0.zip</a> | Awaitility Groovy DSL 3.0.0 (including javadocs and source, requires Java DSL) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-3.0.0.zip">awaitility-scala-3.0.0.zip</a> | Awaitility Scala DSL 3.0.0 (including javadocs and source, requires Java DSL) |
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies.zip">awaitility-dependencies.zip</a> | Awaitility Java third-party dependencies (required) |
+| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies-3x.zip">awaitility-dependencies-3x.zip</a> | Awaitility Java third-party dependencies for 3.x (required) |
 | <a href="https://code.google.com/p/awaitility/downloads/detail?name=awaitility-jfokus-2012.pdf">awaitility-jfokus-2012.pdf</a> | Presentation from JFokus 2012|
 
 ## Legacy versions
