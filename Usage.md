@@ -15,6 +15,7 @@ For Groovy documentation click [here](Groovy).
   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
   1. [At Least](#example-11---at-least)
+  1. [Thread Handling](#example-12---thread-handling)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
 1. [Defaults](#defaults)
@@ -66,7 +67,7 @@ private Callable<Boolean> newUserIsAdded() {
 }
 ```
 
-By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
+By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
 
 ```java
 await().atMost(5, SECONDS).until(newUserWasAdded());
@@ -111,7 +112,18 @@ It's also possible to achieve the same result by building up the supplier part u
 await().untilCall( to(userRepository).size(), equalTo(3) );
 ```
 
-`to` is method in Awaitility which you can use to define the suppling part inline in the await statement. Thus you don't need to create a `Callable` yourself since it's done for you. Which option you like best depends on the use case and readability.
+`to` is method in `org.awaitility.proxy.AwaitilityClassProxy` which you can use to define the suppling part inline in the await statement. Thus you don't need to create a `Callable` yourself since it's done for you. Which option you like best depends on the use case and readability.
+
+As of version 3.0.0 proxy conditions are not a part of Awaitility core so in order to use functionality you have to depend in this additional dependency:
+
+```xml
+<dependency>
+	<groupId>org.awaitility</groupId>
+	<artifactId>awaitility-proxy</artifactId>
+	<version>3.0.0</version>
+	<scope>test</scope>
+</dependency>
+```
 
 ## Example 4 - Fields
 You can also build the suppling part by referring to a field. E.g:
@@ -152,7 +164,7 @@ await().untilTrue(atomic);
 
 ## Example 6 - Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
-```java  
+```java
 with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
             customerStatus(), equalTo(REGISTERED));
 ```
@@ -182,7 +194,16 @@ For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-a
 
 ## Example 8 - Using AssertJ or Fest Assert
 
-Starting from version 1.6.0 you can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or <a href="https://code.google.com/p/fest/">Fest Assert</a> as an alternative to Hamcrest (it's actually possible to use any third party library that throws exception on error). For example:
+Starting from version 1.6.0 you can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or <a href="https://code.google.com/p/fest/">Fest Assert</a> as an alternative to Hamcrest (it's actually possible to use any third party library that throws exception on error). 
+
+
+#### Version 3.x and above
+
+```java
+await().atMost(5, SECONDS).untilAsserted(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
+```
+
+#### Version 2.x and below
 
 ```java
 await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
@@ -212,6 +233,8 @@ or a predicate (Java 8):
 given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find an available")).await().until(something());
 ```
 
+As of version 3.0.0 you can also ignore instances of `Throwable`.
+
 ## Example 10 - Checked exceptions in Runnable lambda expressions
 
 A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
@@ -223,7 +246,7 @@ public void waitUntilCompleted() throws Exception { ... }
 that may throw an exception, you also have to catch this exception when using lambda expressions:
 
 ```java
-await().until(() -> {
+await().untilAsserted(() -> {
    try {
       waitUntilCompleted();
    } catch(Exception e) {
@@ -232,13 +255,22 @@ await().until(() -> {
 });
 ```
 
-This is very verbose so Awaitility 1.7.0 introduces a helper method called `matches` that can be statically imported from the `org.awaitility.Awaitility` class. Wrapping the lambda expression in this function allows you to do:
+This is very verbose so Awaitility has a way of improving this.
+
+#### Version 3.x and above
+
+In Awaitility 3.x the `until` method has been renamed to `untilAsserted` takes an instance of [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ThrowingRunnable.html) instead of `java.lang.Runnable` which takes care of this automatically.
+
+#### Version 2.x and below
+
+Awaitility 1.7.0 introduces a helper method called `matches` that can be statically imported from the `org.awaitility.Awaitility` class. Wrapping the lambda expression in this function allows you to do:
 
 ```java
 await().until(matches(() -> waitUntilCompleted()));
 ```
 
 which significantly reduces the boiler-plate code and improves readability.
+
 
 ## Example 11 - At Least
 
@@ -251,15 +283,40 @@ await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that the condition shouldn't be completed earlier than the specified duration.
 
 # Exception handling
-By default Awaitility catches uncaught exceptions in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
+By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
-You can choose to ignore certain exceptions, see [here](#example-9---ignoring-exceptions).
+You can choose to ignore certain exceptions or throwables, see [here](#example-9---ignoring-exceptions).
+
+## Example 12 - Thread Handling
+
+Awaitility 3.0.0 introduced a more fine-grained way for configuring how Awaitility uses threads. This is done by suppling a Thread (supplier) or `ExecutorService` that will be used when Awaility polls the condition. Note that this is an advanced feature and should be used sparingly. For example:
+
+```java
+given().pollThread(Thread::new).await().atMost(1000, MILLISECONDS).until(..);
+```
+
+another way is to specify an `ExecutorService`:
+
+```java
+ExecutorSerivce es = ...
+given().pollExecutorService(es).await().atMost(1000, MILLISECONDS).until(..);
+```
+
+This is useful for example if you need to wait for conditions that poll a [ThreadLocal](https://docs.oracle.com/javase/7/docs/api/java/lang/ThreadLocal.html) variable. 
+
+In some situations it's important to instruct Awaitility to use the same thread as the test case that starts Awaitility. For this reason Awaitility 3.0.0 introduced the [pollInSameThread](http://static.javadoc.io/org.awaitility/awaitility/3.0.0-rc3/org/awaitility/core/ConditionFactory.html#pollInSameThread--) method:
+
+```java
+with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
+```
+
+This is an advanced feature and you should be careful when combining "pollInSameThread" with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
 
 # Deadlock detection
-Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
+Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
 
 # Defaults
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
   
 ```java
   Awaitility.setDefaultTimeout(..)
@@ -275,7 +332,7 @@ Awaitility 1.7.0 introduced non-fixed poll intervals complementary to the fixed 
 
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
-Also note that [Duration.ZERO](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatibility reasons.
+Also note that [Duration.ZERO](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatibility reasons.
 
 Have a look at [this blog](http://code.haleby.se/2015/11/27/non-fixed-poll-intervals-in-awaitility/) for additional details.
 
@@ -286,11 +343,11 @@ This is the default poll interval mechanism of Awaitilty. When using the DSL in 
 with().pollDelay(100, MILLISECONDS).and().pollInterval(200, MILLISECONDS).await().until(<condition>);
 ```
 
-Awaitility will use a [FixedPollInterval](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/FixedPollInterval.html). This means that Awaitility will check if the specified condition is fulfilled for the first time after a "poll delay" (the initial delay before the polling begins, 100ms in the example above). Unless explicitly specified, Awaitility will use the same poll delay as poll interval (note that this is only true of fixed poll intervals like in the example above). This means that it checks the condition periodically first after the given poll delay, and subsequently with the given poll interval; that is conditions are checked after pollDelay then pollDelay+pollInterval, then pollDelay + (2 * pollInterval), and so on. If you change the poll interval the poll delay will also change to match the specified poll interval _unless_ you've specified a poll delay explicitly.
+Awaitility will use a [FixedPollInterval](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/FixedPollInterval.html). This means that Awaitility will check if the specified condition is fulfilled for the first time after a "poll delay" (the initial delay before the polling begins, 100ms in the example above). Unless explicitly specified, Awaitility will use the same poll delay as poll interval (note that this is only true of fixed poll intervals like in the example above). This means that it checks the condition periodically first after the given poll delay, and subsequently with the given poll interval; that is conditions are checked after pollDelay then pollDelay+pollInterval, then pollDelay + (2 * pollInterval), and so on. If you change the poll interval the poll delay will also change to match the specified poll interval _unless_ you've specified a poll delay explicitly.
 
 ## Fibonacci Poll Interval
 
-The [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/FibonacciPollInterval.html) generates a non-linear poll interval based on the fibonacci sequence. Usage example:
+The [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/FibonacciPollInterval.html) generates a non-linear poll interval based on the fibonacci sequence. Usage example:
 
 ```java
 with().pollInterval(fibonacci()).await().until(..);
@@ -327,17 +384,17 @@ await().with().pollInterval(iterative(duration -> duration.multiply(2)).with().s
 
 This generates a poll interval sequence that looks like this (ms): `500, 1000, 2000, 4000, 8000, 16000, ...`
 
-Note that if you specify a poll delay this delay will take place <i>before</i> the first poll interval is generated by this poll interval. See [javadoc](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/IterativePollInterval.html) for more info. 
+Note that if you specify a poll delay this delay will take place <i>before</i> the first poll interval is generated by this poll interval. See [javadoc](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/IterativePollInterval.html) for more info. 
 
 ## Custom Poll Interval
 
-It's possible to roll your own poll interval by implementing the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/PollInterval.html) interface. This is a functional interface so in Java 8 you can just do like this:
+It's possible to roll your own poll interval by implementing the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/PollInterval.html) interface. This is a functional interface so in Java 8 you can just do like this:
 
 ```java
 await().with().pollInterval((__, previous) -> previous.multiply(2).plus(1)).until(..);
 ```
 
-In this example we create a `PollInterval` that is implemented as a (bi-) function that takes the previous poll interval duration and multiplies it by 2 and adds 1. `__` just signals that we don't care about the poll count that is also provided by the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/PollInterval.html) interface. Poll count is required when creating poll intervals that are not (only) interested in the previous duration but rather generates its duration based on the number of times it has been called. For example the [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/pollinterval/FibonacciPollInterval.html) uses only the poll count:
+In this example we create a `PollInterval` that is implemented as a (bi-) function that takes the previous poll interval duration and multiplies it by 2 and adds 1. `__` just signals that we don't care about the poll count that is also provided by the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/PollInterval.html) interface. Poll count is required when creating poll intervals that are not (only) interested in the previous duration but rather generates its duration based on the number of times it has been called. For example the [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/pollinterval/FibonacciPollInterval.html) uses only the poll count:
 
 ```java
 await().with().pollInterval((pollCount, __) -> new Duration(fib(pollCount), MILLISECONDS)).until(..);
@@ -346,7 +403,7 @@ await().with().pollInterval((pollCount, __) -> new Duration(fib(pollCount), MILL
 I most cases it shouldn't be necessary to implement a poll interval from scratch. Supply a function to the [IterativePollInterval](#iterative-poll-interval) instead. 
 
 # Condition Evaluation Listener
-Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
+Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
 ```java
 with().
          conditionEvaluationListener(condition -> System.out.printf("%s (elapsed time %dms, remaining time %dms)\n", condition.getDescription(), condition.getElapsedTimeInMS(), condition.getRemainingTimeInMS())).
@@ -362,7 +419,7 @@ will print the following to the console:
     org.awaitility.AwaitilityJava8Test$CountDown reached its end value of (<0> or a value less than <0>) (elapsed time 610ms, remaining time 1390ms)
 ```
 
-There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/org.awaitility/awaitility/2.0.0/org/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
+There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
 
 ```java
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
