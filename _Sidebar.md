@@ -5,3 +5,4 @@
 * [Groovy Support](Groovy)
 * [Scala Support](Scala)
 * [Old News](OldNews)
+* [Change Log](https://github.com/awaitility/awaitility/raw/master/changelog.txt)
