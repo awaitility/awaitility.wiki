@@ -7,7 +7,7 @@
 * Catching throwable instead of exception in poll-scheduling thread
 * Added root cause to ConditionTimeoutException when applicable so that one can more easily distinguish find where an error occurred (issue 67)
 * Removed the need for the Awaitility poll scheduling thread which means that Awaitility only uses one thread by default
-* Added ability to specify the executor service or thread to be used to perform condition evaluations (polling) by using ConditionFactory#pollThread or ConditionFactory#pollExecutorService, for example:
+* Added ability to specify the executor service or thread to be used to perform condition evaluations (polling) by using `ConditionFactory#pollThread` or `ConditionFactory#pollExecutorService`, for example:
 
     ```java
     given().pollThread(Thread::new).await().atMost(1000, MILLISECONDS).until(() -> fakeRepository.getValue() == 1);
@@ -21,7 +21,7 @@
     given().pollInSameThread().await().atMost(1000, MILLISECONDS).until(() -> fakeRepository.getValue() == 1);
     ```
   
-This is an advanced feature and you should be careful when combining "pollInSameThread" with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
+  This is an advanced feature and you should be careful when combining `pollInSameThread` with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
 
 
 ## Backward incompatible changes
