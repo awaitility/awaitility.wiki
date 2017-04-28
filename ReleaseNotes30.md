@@ -61,6 +61,7 @@
             }
         }).until(..);
     ```
+* Removed `org.awaitility.Awaitility#matches` method since it's no longer needed
 
 ## Minor changes
 Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
