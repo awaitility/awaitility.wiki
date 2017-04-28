@@ -26,7 +26,7 @@
 
 
 ## Backward incompatible changes
-* Moved proxy creation to a new project called "awaitility-proxy". This means that if you need to use proxies depend on this project:
+* Moved [proxy](https://github.com/awaitility/awaitility/wiki/Usage#example-3---proxy-based-conditions) creation to a new project called "awaitility-proxy". This means that if you need to use proxies depend on this project:
 
     ```xml
     <dependency>
