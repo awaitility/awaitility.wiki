@@ -114,7 +114,7 @@ await().untilCall( to(userRepository).size(), equalTo(3) );
 
 `to` is method in `org.awaitility.proxy.AwaitilityClassProxy` which you can use to define the suppling part inline in the await statement. Thus you don't need to create a `Callable` yourself since it's done for you. Which option you like best depends on the use case and readability.
 
-As of version 3.0.0 proxy conditions are not a part of Awaitility core so in order to use functionality you have to depend in this additional dependency:
+**Important:** As of version 3.0.0 proxy conditions are not a part of Awaitility core so in order to use this functionality you have to depend in this additional library:
 
 ```xml
 <dependency>
