@@ -3,6 +3,7 @@
 ## Highlights
 
 * Renamed the `until(Runnable)` method in `org.awaitility.core.ConditionFactory` to `untilAsserted(Runnable)` (see [backward incompatible changes](#backward-incompatible-changes) for more info)
+* Moved [proxy](https://github.com/awaitility/awaitility/wiki/Usage#example-3---proxy-based-conditions) creation to a new project called "awaitility-proxy" which you have to depend on in addition to `awaitility` if you want to make use of this functionality. This means that Awaitility can be smaller for most users who are using Java 8 and doesn't require proxy conditions due to lambda expressions (see [backward incompatible changes](#backward-incompatible-changes) for more info).
 * Migrated from CgLib to ByteBuddy for class proxies
 * Catching throwable instead of exception in poll-scheduling thread
 * Added root cause to ConditionTimeoutException when applicable so that one can more easily distinguish find where an error occurred (issue 67)
