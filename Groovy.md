@@ -4,7 +4,7 @@ Awaitility has a Groovy API that allows you to write
 await().until { numberOfReceivedMessages() > 3 }
 ```
 
-All you have to do is to depend on the [awaitility-groovy-2.0.0](http://search.maven.org/#artifactdetails%7Corg.awaitility%7Cawaitility-groovy%7C3.0.0%7Cjar) module for this to work (if you're using Groovy 2.2 and above).
+All you have to do is to depend on the [awaitility-groovy-3.0.0](http://search.maven.org/#artifactdetails%7Corg.awaitility%7Cawaitility-groovy%7C3.0.0%7Cjar) module for this to work (if you're using Groovy 2.2 and above).
 
 ## Prior to 2.0.0 (using Groovy 2.3 and above)
 Implement the `AwaitilityTrait` that is provided in the awaitility-groovy module. Example:
