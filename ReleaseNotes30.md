@@ -26,27 +26,21 @@
 
 
 ## Backward incompatible changes
-* Awaitility now requires Java 6 (Java 5 was previously required)
-* The package name has been changed to `org.awaitility` from `com.jayway.awaitility`. A simple search-and-replace should be enough when upgrading.
-* The groupId has been updated to `org.awaitility` from `com.jayway.awaitility`. So if you previously had this in your `pom.xml`:
+* Moved proxy creation to a new project called "awaitility-proxy". This means that if you need to use proxies depend on this project:
 
-  ```xml
-  <dependency>
-      <groupId>com.jayway.awaitility</groupId>
-      <artifactId>awaitility</artifactId>
-      <version>${awaitility.version}</version>
-  </dependency>
-  ```
+    ```xml
+    <dependency>
+    	<groupId>org.awaitility</groupId>
+    	<artifactId>awaitility-proxy</artifactId>
+    	<version>3.0.0</version>
+    </dependency>
+    ```
 
-  you should now change to:
+  You create a proxy when you do:
 
-  ```xml
-  <dependency>
-      <groupId>org.awaitility</groupId>
-      <artifactId>awaitility</artifactId>
-      <version>${awaitility.version}</version>
-  </dependency>
-  ```
+    ```java
+    await().untilCall( to(someObject).someMethod(), is(4) );
+    ```
 
 ## Minor changes
 Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
