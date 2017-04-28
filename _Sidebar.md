@@ -1,5 +1,6 @@
 * [Getting Started](Getting_started)
 * [Downloads](Downloads)
 * [Usage Guide](Usage)
+* [Release Notes](Release-Notes)
 * [Groovy Support](Groovy)
 * [Scala Support](Scala)
