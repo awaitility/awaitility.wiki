@@ -41,6 +41,25 @@
     ```java
     await().untilCall( to(someObject).someMethod(), is(4) );
     ```
+* You can now ignore throwables and not only exceptions. This shouldn't affect your old code if you previously used Java 8 lamda expressions or method references but if you previously did:
+
+    ```java
+    await().atMost(1000, MILLISECONDS).with().ignoreExceptionsMatching(new Predicate<Exception>() {
+            public boolean matches(Exception e) {
+                return e instanceof RuntimeException;
+            }
+        }).until(..);
+    ```
+
+  then you now have to change the `Predicate` to use a `Throwable` instead:
+
+    ```java
+    await().atMost(1000, MILLISECONDS).with().ignoreExceptionsMatching(new Predicate<Throwable>() {
+            public boolean matches(Throwable e) {
+                return e instanceof RuntimeException;
+            }
+        }).until(..);
+    ```
 
 ## Minor changes
 Refer to the [change log](http://github.com/awaitility/awaitility/raw/master/changelog.txt).
