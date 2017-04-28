@@ -26,6 +26,23 @@
 
 
 ## Backward incompatible changes
+* Renamed the `until(Runnable)` method in `org.awaitility.core.ConditionFactory` to `untilAsserted(Runnable)`.
+  The reasons for this are:
+
+    1. Runnable and Callable are ambiguous in other languages such as Kotlin and Groovy which causes problems when integration with these languages.
+    2. It's not clear (enough) when to use the Callable variant vs the Runnable variant when using plain Java
+
+  This means that if you previously did:
+
+    ```java
+    await().until(() -> assertThat(something()).isEqualTo("Something"));
+    ```
+
+  you now need to do:
+
+    ```java
+    await().untilAsserted(() -> assertThat(something()).isEqualTo("Something"));
+    ```
 * The `untilAsserted` method (previously `until(Runnable)`) no longer takes a `Runnable` as argument but rather a `ThrowingRunnable` which allows the runnable to throw checked exceptions. This is backward incompatible only if you've supplied an explicit instance of Runnable to the function. If using Java 8 lambda expressions then nothing should change.
 * Moved [proxy](Usage#example-3---proxy-based-conditions) creation to a new project called "awaitility-proxy". This means that if you need to use proxies depend on this project:
 
