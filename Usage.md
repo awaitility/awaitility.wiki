@@ -259,7 +259,7 @@ This is very verbose so Awaitility has a way of improving this.
 
 #### Version 3.x and above
 
-In Awaitility 3.x the `until` method has been renamed to `untilAsserted` takes an instance of [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ThrowingRunnable.html) instead of `java.lang.Runnable` which takes care of this automatically.
+In Awaitility 3.x the `until` method was renamed to `untilAsserted` and takes an instance of [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.0.0/org/awaitility/core/ThrowingRunnable.html) instead of `java.lang.Runnable` which takes care of this automatically.
 
 #### Version 2.x and below
 
