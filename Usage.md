@@ -1,6 +1,6 @@
-For Scala documentation click [here](Scala).
-For Groovy documentation click [here](Groovy).
-For Kotlin documentation click [here](Kotlin).
+For Scala documentation click [here](Scala).<br>
+For Groovy documentation click [here](Groovy).<br>
+For Kotlin documentation click [here](Kotlin).<br>
 
 # Contents
 1. [Static imports](#static-imports)
