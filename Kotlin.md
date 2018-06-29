@@ -1,4 +1,4 @@
-Awaitility has a support module called `awaitility-kotlin` that contains a file called `AwaitilityKt` (in package `org.awaitility.kotlin` which contains useful extension functions.
+Awaitility has a support module called `awaitility-kotlin` that contains a file called `AwaitilityKt` (in package `org.awaitility.kotlin` which contains some useful extension functions.
 
 ### `untilCallTo`
 
