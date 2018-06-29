@@ -3,6 +3,7 @@
 * [Usage Guide](Usage)
 * [Groovy Support](Groovy)
 * [Scala Support](Scala)
+* [Kotlin Support](Kotlin)
 * [Release Notes](Release-Notes)
 * [Old News](OldNews)
 * [Change Log](https://github.com/awaitility/awaitility/raw/master/changelog.txt)
