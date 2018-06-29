@@ -191,6 +191,12 @@ Or a combination of method references and Hamcrest matchers:
 await().atMost(5, SECONDS).until(userRepository::size, is(1));
 ```
 
+As of version 3.1.1 you can also use a predicate:
+
+```java
+await().atMost(5, SECONDS).until(userRepository::size, size -> size == 1);
+```
+
 For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-assertj-support-in-awaitility-1-6-0/">Jayway team blog</a>. 
 
 ## Example 8 - Using AssertJ or Fest Assert
