@@ -19,7 +19,7 @@ testCompile 'org.awaitility:awaitility:3.1.1'
 
 ## Kotlin DSL
 
-The [Kotlin DSL](Kotlin] adds some useful extension functions (it's not required to use Awaitility from Kotlin).
+The [Kotlin DSL](Kotlin) adds some useful extension functions (it's not required to use Awaitility from Kotlin).
 
 Maven:
 ```xml
