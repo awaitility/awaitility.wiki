@@ -22,4 +22,4 @@ Use the following Maven dependency:
 ```
 
 ## Example
-* [Scala example](http://github.com/awaitility/awaitility/blob/master/awaitility-kotlin/src/test/scala/org/awaitility/kotlin/KotlinTest.kt)
+* [Kotlin Example](http://github.com/awaitility/awaitility/blob/master/awaitility-kotlin/src/test/scala/org/awaitility/kotlin/KotlinTest.kt)
