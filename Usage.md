@@ -170,6 +170,12 @@ with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLIS
             customerStatus(), equalTo(REGISTERED));
 ```
 
+As of 3.1.2 you can also specify an alias like this:
+
+```java
+await().with().alias("my alias"). ..
+```
+
 To use a non-fixed poll interval refer to the [poll interval](#polling) documentation.
 
 ## Example 7 - Java 8
