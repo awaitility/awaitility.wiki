@@ -11,6 +11,25 @@ val myRepository : MyRepository = ...
 await().untilCallTo { myRepository.count() } matches { count -> count == 3 }
 ```
 
+### Other Examples
+
+As of version 3.1.2 you can also do for example:
+
+```kotlin
+await withPollInterval ONE_HUNDRED_MILLISECONDS ignoreException IllegalArgumentException::class untilAsserted  {
+    assertThat(fakeRepository.value).isEqualTo(1)
+}
+```
+
+or
+
+```kotlin
+await withAlias "Kotlin Test" ignoreExceptionsInstanceOf
+      IllegalArgumentException::class withPollDelay ONE_HUNDRED_MILLISECONDS withPollInterval
+      fibonacci().with().offset(1).and().timeUnit(MILLISECONDS) atLeast TWO_HUNDRED_MILLISECONDS atMost
+      ONE_MINUTE untilCallTo { fakeRepository.value } matches { it == 1 }
+```
+
 Use the following Maven dependency:
 
 ```xml
