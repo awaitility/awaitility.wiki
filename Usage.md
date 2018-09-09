@@ -14,7 +14,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Java 8](#example-7---java-8)
    1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
-   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-
+   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
    1. [At Least](#example-11---at-least)
    1. [Ignoring uncaught exceptions](#example-12---ignoring-uncaught-exceptions)
 1. [Thread Handling](#thread-handling)
