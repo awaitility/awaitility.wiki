@@ -14,8 +14,9 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Java 8](#example-7---java-8)
    1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
-   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
+   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-
    1. [At Least](#example-11---at-least)
+   1. [Ignoring uncaught exceptions](#example-12---ignoring-uncaught-exceptions)
 1. [Thread Handling](#thread-handling)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
@@ -295,6 +296,40 @@ await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 
 In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that the condition shouldn't be completed earlier than the specified duration.
 
+### Example 12 - Ignoring uncaught exceptions
+
+If you're migrating your code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. If you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with the behavior and don't want Awaitility to catch these exceptions you can this functionality off by using `dontCatchUncaughtExceptions`:
+
+```java
+@Test
+public void dontCatchUncaughtExample() {
+    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+    executor.setMaxPoolSize(1);
+    executor.afterPropertiesSet();
+
+    executor.execute(new ErrorTestTask());
+    ListenableFuture<?> future = executor.submitListenable(new ErrorTestTask());
+
+    Awaitility.await()
+              .dontCatchUncaughtExceptions()
+              .atMost(1, TimeUnit.SECONDS)
+              .pollInterval(10, TimeUnit.MILLISECONDS)
+              .until(future::isDone);
+}
+
+private static class ErrorTestTask implements Runnable {
+    @Override
+    public void run() {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        throw new RuntimeException(Thread.currentThread().getName() + " -> Error");
+    }
+}
+```
+
 # Thread Handling
 
 Awaitility 3.0.0 introduced a more fine-grained way for configuring how Awaitility uses threads. This is done by suppling a Thread (supplier) or `ExecutorService` that will be used when Awaility polls the condition. Note that this is an advanced feature and should be used sparingly. For example:
@@ -325,6 +360,8 @@ This is an advanced feature and you should be careful when combining "pollInSame
 By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
 You can choose to ignore certain exceptions or throwables, see [here](#example-9---ignoring-exceptions).
+
+If you don't need to catch exceptions in all threads you can use dontCatchUncaught(link to example 12.).
 
 # Deadlock detection
 Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.1.2/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/3.1.2/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
