@@ -298,7 +298,7 @@ In case the condition is fulfilled before the duration specified by `atLeast` an
 
 ### Example 12 - Ignoring uncaught exceptions
 
-If you're migrating your code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. If you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with the behavior and don't want Awaitility to catch these exceptions you can this functionality off by using `dontCatchUncaughtExceptions`:
+If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
 
 ```java
 @Test
