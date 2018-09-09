@@ -361,7 +361,7 @@ By default Awaitility catches uncaught throwables in all threads and propagates 
 
 You can choose to ignore certain exceptions or throwables, see [here](#example-9---ignoring-exceptions).
 
-If you don't need to catch exceptions in all threads you can use dontCatchUncaught(link to example 12.).
+If you don't need to catch exceptions in all threads you can use [dontCatchUncaughtExceptions](#example-12---ignoring-uncaught-exceptions).
 
 # Deadlock detection
 Awaitility 1.6.2 automatically detect deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.1.2/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/3.1.2/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
