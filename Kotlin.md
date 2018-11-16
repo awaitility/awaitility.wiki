@@ -13,7 +13,7 @@ await().untilCallTo { myRepository.count() } matches { count -> count == 3 }
 
 ### Other Examples
 
-As of version 3.1.3 you can also do for example:
+As of version 3.1.2 you can also do for example:
 
 ```kotlin
 await withPollInterval ONE_HUNDRED_MILLISECONDS ignoreException IllegalArgumentException::class untilAsserted  {
