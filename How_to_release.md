@@ -2,7 +2,7 @@
 2. Switch to Java 8
 1. Run `./mvn_release.sh` and follow the instructions.
    * If build fails because of missing dependencies do:
-	1. `mvn install -Prelease`
+	1. `mvn install -Prelease -DskipTests=true`
 	1. `mvn release:prepare -Prelease -Dresume`
 	1. `mvn release:perform -Prelease`
 1. Log in to [Sonatype](https://oss.sonatype.org).
