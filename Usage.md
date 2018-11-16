@@ -171,7 +171,7 @@ with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLIS
             customerStatus(), equalTo(REGISTERED));
 ```
 
-As of 3.1.3 you can also specify an alias like this:
+As of 3.1.2 you can also specify an alias like this:
 
 ```java
 await().with().alias("my alias"). ..
