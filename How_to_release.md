@@ -1,6 +1,10 @@
 1. Update the change log indicating the date of the release
 2. Switch to Java 8
 1. Run `./mvn_release.sh` and follow the instructions.
+   * If build fails because of missing dependencies do:
+	1. `mvn install -Prelease,dist`
+	1. `mvn release:prepare -Prelease,dist -Dresume`
+	1. `mvn release:perform -Prelease,dist`
 1. Log in to [Sonatype](https://oss.sonatype.org).
 6. Remove the awaitility-java8-test project so that it's not synced to central
 7. Follow the <a href="https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide Sonatype">release directions</a> in bullet 8.  
