@@ -11,6 +11,20 @@ val myRepository : MyRepository = ...
 await().untilCallTo { myRepository.count() } matches { count -> count == 3 }
 ```
 
+### untilNull/untilNotNull
+
+Import extension function `untilNull` (`import org.awaitility.kotlin.untilNull`) to wait until a value is `null`:
+
+```kotlin
+await untilNull { myDataRepository.findById("id") }
+```
+
+Likewise emport extension function `untilNotNull` (`import org.awaitility.kotlin.untilNotNull`) to wait until a value is not `null`:
+
+```kotlin
+val data = await untilNotNull { myDataRepository.findById("id") }
+```
+
 ### Other Examples
 
 As of version 3.1.2 you can also do for example:
