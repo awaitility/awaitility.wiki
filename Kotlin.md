@@ -11,6 +11,28 @@ val myRepository : MyRepository = ...
 await().untilCallTo { myRepository.count() } matches { count -> count == 3 }
 ```
 
+As of 3.1.5 you can also use the `has` function in combination with `matches` if you want to more easily test for properties in data class. For example if you have a data class defined like this:
+
+```kotlin
+data class Data(var state: String)
+```
+
+Then you can test e.g. that `state` is updated to "hello":
+
+```kotlin
+val data = await untilCallTo { myDataRepository.findById("dataId") } has {
+     state == "hello"
+}
+```
+
+This is the same as doing this:
+
+```kotlin
+await untilCallTo { myDataRepository.findById("dataId") } matches { data ->
+     data?.state == "hello"
+}
+```
+
 ### untilNull/untilNotNull
 
 Import extension function `untilNull` (`import org.awaitility.kotlin.untilNull`) to wait until a value is `null`:
@@ -19,7 +41,7 @@ Import extension function `untilNull` (`import org.awaitility.kotlin.untilNull`)
 await untilNull { myDataRepository.findById("id") }
 ```
 
-Likewise emport extension function `untilNotNull` (`import org.awaitility.kotlin.untilNotNull`) to wait until a value is not `null`:
+Likewise import extension function `untilNotNull` (`import org.awaitility.kotlin.untilNotNull`) to wait until a value is not `null`:
 
 ```kotlin
 val data = await untilNotNull { myDataRepository.findById("id") }
