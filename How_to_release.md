@@ -5,7 +5,7 @@
 	  1. `mvn install -Prelease -DskipTests=true`
 	  1. `mvn release:prepare -Prelease -Dresume`
 	  1. `mvn release:perform -Prelease`
-          * Or just do: `mvn install -Prelease -DskipTests=true && mvn release:prepare -Prelease -Dresume && mvn release:perform -Prelease`
+        * Or just do: `mvn install -Prelease -DskipTests=true && mvn release:prepare -Prelease -Dresume && mvn release:perform -Prelease`
 1. Log in to [Sonatype](https://oss.sonatype.org).
 6. Remove the awaitility-java8-test project so that it's not synced to central
 7. Follow the <a href="https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide Sonatype">release directions</a> in bullet 8.  
