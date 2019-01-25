@@ -11,7 +11,7 @@ val myRepository : MyRepository = ...
 await().untilCallTo { myRepository.count() } matches { count -> count == 3 }
 ```
 
-As of 3.1.6 you can also use the `has` function in combination with `matches` if you want to more easily test for properties in data class. For example if you have a data class defined like this:
+As of 3.1.5 you can also use the `has` function in combination with `matches` if you want to more easily test for properties in data class. For example if you have a data class defined like this:
 
 ```kotlin
 data class Data(var state: String)
