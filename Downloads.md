@@ -12,5 +12,5 @@ Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility"
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-dependencies-3x.zip">awaitility-dependencies-3x.zip</a> | Awaitility Java third-party dependencies for 3.x (required) |
 | <a href="https://code.google.com/p/awaitility/downloads/detail?name=awaitility-jfokus-2012.pdf">awaitility-jfokus-2012.pdf</a> | Presentation from JFokus 2012|
 
-## Legacy versions
+## Previous versions
 Go to [Bintray](https://bintray.com/johanhaleby/generic/awaitility) for older versions of Awaitility.
