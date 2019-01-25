@@ -1,3 +1,4 @@
+* 2018-11-16: Awaitility `3.1.3` is released with improvements and changes. See [changelog](https://raw.githubusercontent.com/awaitility/awaitility/master/changelog.txt) for details.
 * 2018-07-24: Awaitility `3.1.2` is released with a new `alias` method and many more [Kotlin](https://github.com/awaitility/awaitility/wiki/Kotlin) extension functions. See [changelog](https://raw.githubusercontent.com/awaitility/awaitility/master/changelog.txt) for details.
 * 2018-06-29: Awaitility `3.1.1` is released with bug fixes, improvements and a [Kotlin](https://github.com/awaitility/awaitility/wiki/Kotlin) extension. See [changelog](https://raw.githubusercontent.com/awaitility/awaitility/master/changelog.txt) for details.
 * 2018-03-02: Awaitility `3.1.0` is released with several improvements and changes. See [changelog](https://raw.githubusercontent.com/awaitility/awaitility/master/changelog.txt) for details.
