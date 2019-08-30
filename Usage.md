@@ -37,7 +37,7 @@ In order to use Awaitility effectively it's recommended to statically import the
 
 It may also be useful to import these methods:
 
-  * `org.awaitility.Duration.*`
+  * `java.time.Duration.*`
   * `java.util.concurrent.TimeUnit.*`
   * `org.hamcrest.Matchers.*`
   * `org.junit.Assert.*`
@@ -61,15 +61,17 @@ await().until(newUserIsAdded());
 
 ```java
 private Callable<Boolean> newUserIsAdded() {
-      return new Callable<Boolean>() {
-            public Boolean call() throws Exception {
-                  return userRepository.size() == 1; // The condition that must be fulfilled
-            }
-      };
+	return () -> userRepository.size() == 1; // The condition that must be fulfilled
 }
 ```
 
-By default Awaitility will wait for 10 seconds and if the size of the user respository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
+You can of course also inline the `newUserIsAdded` method and just write:
+
+```java
+await().until(() -> userRepository.size() == 1);
+```
+
+By default Awaitility will wait for 10 seconds and if the size of the user repository is not equal to 1 during this time it'll throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ConditionTimeoutException.html) failing the test. If you want a different timeout you can define it like this:
 
 ```java
 await().atMost(5, SECONDS).until(newUserWasAdded());
@@ -86,15 +88,11 @@ await().until( userRepositorySize(), equalTo(1) );
 The `userRepositorySize` method is now a `Callable` of type `Integer`:
 ```java
 private Callable<Integer> userRepositorySize() {
-      return new Callable<Integer>() {
-            public Integer call() throws Exception {
-                  return userRepository.size(); // The condition supplier part
-            }
-      };
+      return () -> userRepository.size(); // The condition supplier part
 }
 ```
 
-`equalTo` is a standard <a href="http://code.google.com/p/hamcrest/">Hamcrest</a> matcher specifiying the matching part of the condition for Awaitility.
+`equalTo` is a standard <a href="http://code.google.com/p/hamcrest/">Hamcrest</a> matcher specifying the matching part of the condition for Awaitility.
 
 Now we could reuse the `userRepositorySize` in a different test. E.g. let's say we have a test that adds three users at the same time:
 
@@ -105,6 +103,12 @@ publish(new AddUserMessage("User 1"), new AddUserMessage("User 2"), new AddUserM
 We now reuse the `userRepositorySize` supplier and simply update the Hamcrest matcher:
 ```java
 await().until( userRepositorySize(), equalTo(3) );
+```
+
+In simple cases like this you could of course also make use of Java method references:
+
+```java
+await().until(userRepository::size, equalTo(3) );
 ```
 
 ## Example 3 - Proxy based conditions
