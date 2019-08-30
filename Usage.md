@@ -10,7 +10,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Fields](#fields)
    1. [Atomic, Adders and Accumulators](#atomic-adders-and-accumulators)
    1. [Advanced](#advanced)
-   1. [Java 8](#example-7---java-8)
+   1. [Lambdas](#lambdas)
    1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
    1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
@@ -159,14 +159,14 @@ Likewise, if using Accumulators such as [LongAccumulator](https://docs.oracle.co
 await().untilAccumulator(myLongAccumulator, equalTo(5L))
 ``` 
 
-## Example 6 - Advanced
+## <a name="example-6---advanced"></a> Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
 ```java
 with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
             customerStatus(), equalTo(REGISTERED));
 ```
 
-As of 3.1.2 you can also specify an alias like this:
+You can also specify an alias like this:
 
 ```java
 await().with().alias("my alias"). ..
@@ -174,8 +174,8 @@ await().with().alias("my alias"). ..
 
 To use a non-fixed poll interval refer to the [poll interval](#polling) documentation.
 
-## Example 7 - Java 8
-If you're using Java 8 you can also use lambda expressions in your conditions:
+## <a name="example-7---java-8"></a>Lambdas
+You can use lambda expressions in your conditions:
 
 ```java
 await().atMost(5, SECONDS).until(() -> userRepository.size() == 1);
