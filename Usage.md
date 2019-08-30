@@ -14,8 +14,8 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Using AssertJ or Fest Assert](#using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#ignoring-exceptions)
    1. [Checked exceptions in Runnable lambda expressions](#checked-exceptions-in-runnable-lambda-expressions)
-   1. [At Least](#example-11---at-least)
-   1. [Ignoring uncaught exceptions](#example-12---ignoring-uncaught-exceptions)
+   1. [At Least](#at-least)
+   1. [Ignoring uncaught exceptions](#ignoring-uncaught-exceptions)
 1. [Thread Handling](#thread-handling)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
@@ -193,7 +193,7 @@ Or a combination of method references and Hamcrest matchers:
 await().atMost(5, SECONDS).until(userRepository::size, is(1));
 ```
 
-As of version 3.1.1 you can also use a predicate:
+You can also use a predicate:
 
 ```java
 await().atMost(5, SECONDS).until(userRepository::size, size -> size == 1);
@@ -233,7 +233,7 @@ or a predicate (Java 8):
 given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find an available")).await().until(something());
 ```
 
-As of version 3.0.0 you can also ignore instances of `Throwable`.
+You can also ignore instances of `Throwable`.
 
 ## <a name="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>Checked exceptions in Runnable lambda expressions
 
@@ -261,7 +261,7 @@ Luckily Awaitility gets around this by introducing a [ThrowingRunnable](http://s
 await().untilAsserted(() -> waitUntilCompleted());
 ```
 
-## Example 11 - At Least
+## <a name="example-11---at-least"></a>At Least
 
 As of version 2.0.0 you can instruct Awaitility wait *at least* a certain amount of time. For example:
 
@@ -271,7 +271,7 @@ await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
 
 In case the condition is fulfilled before the duration specified by `atLeast` an exception is thrown indicating that the condition shouldn't be completed earlier than the specified duration.
 
-### Example 12 - Ignoring uncaught exceptions
+### <a name="example-12---ignoring-uncaught-exceptions"></a>Ignoring uncaught exceptions
 
 If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
 
