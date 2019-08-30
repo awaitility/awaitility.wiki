@@ -8,7 +8,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Simple](#simple)
    1. [Reusing Conditions](#reusing-conditions)
    1. [Fields](#fields)
-   1. [Atomic](#example-5---atomic)
+   1. [Atomic / Adders](#example-5---atomic)
    1. [Advanced](#example-6---advanced)
    1. [Java 8](#example-7---java-8)
    1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
