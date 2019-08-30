@@ -129,7 +129,7 @@ or:
 await().until( fieldIn(object).ofType(int.class).andAnnotatedWith(MyAnnotation.class), equalTo(2) );
 ```
 
-## <a name="example-5---atomic"></a>Atomic / Adders
+## <a name="example-5---atomic"></a>Atomic, Adders and Accumulators
 
 If you're using [Atomic](http://download.oracle.com/javase/1,5.0/docs/api/java/util/concurrent/atomic/package-summary.html) structures Awaitility provides a simple way to wait until they match a specific value:
 
@@ -146,6 +146,18 @@ AtomicBoolean atomic = new AtomicBoolean(false);
 // Do some async stuff that eventually updates the atomic boolean
 await().untilTrue(atomic);
 ```
+
+If you're using adders such as [LongAdder](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAdder.html) Awaitility allows you to simply wait for it to reach a certain value:
+
+```java
+await().untilAdder(myLongAdder, equalTo(5L))
+```
+
+Likewise, if using accumulators such as [LongAccumulator](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAccumulator.html) you can do:
+
+```java
+await().untilAccumulator(myLongAccumulator, equalTo(5L))
+``` 
 
 ## Example 6 - Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
