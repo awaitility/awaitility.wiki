@@ -1,4 +1,6 @@
 For Scala documentation click [here](Scala).<br>
+** This is the documentation for Awaitility 1.x to 3.x and it does not reflect the latest changes to Awaitility. To find the latest documentation see [here](Usage) **
+
 For Groovy documentation click [here](Groovy).<br>
 For Kotlin documentation click [here](Kotlin).<br>
 
