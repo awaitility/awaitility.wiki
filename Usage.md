@@ -313,7 +313,7 @@ private static class ErrorTestTask implements Runnable {
 
 # Thread Handling
 
-Awaitility allows for fine-grained configuring thread use. This is done by suppling a Thread (supplier) or `ExecutorService` that will be used when Awaility polls the condition. Note that this is an advanced feature and should be used sparingly. For example:
+Awaitility allows for fine-grained thread configuration. This is done by suppling a Thread (supplier) or `ExecutorService` that will be used when Awaility polls the condition. Note that this is an advanced feature and should be used sparingly. For example:
 
 ```java
 given().pollThread(Thread::new).await().atMost(1000, MILLISECONDS).until(..);
