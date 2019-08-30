@@ -11,8 +11,8 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Atomic, Adders and Accumulators](#atomic-adders-and-accumulators)
    1. [Advanced](#advanced)
    1. [Lambdas](#lambdas)
-   1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
-   1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
+   1. [Using AssertJ or Fest Assert](#using-assertj-or-fest-assert)
+   1. [Ignoring Exceptions](#ignoring-exceptions)
    1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
    1. [At Least](#example-11---at-least)
    1. [Ignoring uncaught exceptions](#example-12---ignoring-uncaught-exceptions)
@@ -201,24 +201,15 @@ await().atMost(5, SECONDS).until(userRepository::size, size -> size == 1);
 
 For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-assertj-support-in-awaitility-1-6-0/">Jayway team blog</a>. 
 
-## Example 8 - Using AssertJ or Fest Assert
+## <a name="example-8---using-assertj-or-fest-assert"></a>Using AssertJ or Fest Assert
 
-Starting from version 1.6.0 you can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or <a href="https://code.google.com/p/fest/">Fest Assert</a> as an alternative to Hamcrest (it's actually possible to use any third party library that throws exception on error). 
-
-
-#### Version 3.x and above
+You can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or <a href="https://code.google.com/p/fest/">Fest Assert</a> as an alternative to Hamcrest (it's actually possible to use any third party library that throws exception on error). 
 
 ```java
 await().atMost(5, SECONDS).untilAsserted(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
 ```
 
-#### Version 2.x and below
-
-```java
-await().atMost(5, SECONDS).until(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
-```
-
-## Example 9 - Ignoring Exceptions
+## <a name="example-9---ignoring-exceptions"></a>Ignoring Exceptions
 As of Awaitility 1.6.5 you can choose to ignore exceptions while evaluating a condition. This is useful if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown by `SocketUtils`. For example:
 
 ```java
