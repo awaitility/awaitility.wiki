@@ -255,22 +255,7 @@ await().untilAsserted(() -> {
 });
 ```
 
-This is very verbose so Awaitility has a way of improving this.
-
-#### Version 3.x and above
-
-In Awaitility 3.x the `until` method was renamed to `untilAsserted` and takes an instance of [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ThrowingRunnable.html) instead of `java.lang.Runnable` which takes care of this automatically.
-
-#### Version 2.x and below
-
-Awaitility 1.7.0 introduces a helper method called `matches` that can be statically imported from the `org.awaitility.Awaitility` class. Wrapping the lambda expression in this function allows you to do:
-
-```java
-await().until(matches(() -> waitUntilCompleted()));
-```
-
-which significantly reduces the boiler-plate code and improves readability.
-
+This is very verbose so Awaitility improves this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ThrowingRunnable.html) interface that takes care of this automatically.
 
 ## Example 11 - At Least
 
