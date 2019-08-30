@@ -6,8 +6,7 @@ For Kotlin documentation click [here](Kotlin).<br>
 1. [Static imports](#static-imports)
 1. [Usage examples](#usage-examples)
    1. [Simple](#simple)
-   1. [Better reuse](#example-2---better-reuse)
-   1. [Proxy based conditions](#example-3---proxy-based-conditions)
+   1. [Reusing Conditions](#reusing-conditions)
    1. [Fields](#example-4---fields)
    1. [Atomic](#example-5---atomic)
    1. [Advanced](#example-6---advanced)
@@ -77,7 +76,7 @@ By default Awaitility will wait for 10 seconds and if the size of the user repos
 await().atMost(5, SECONDS).until(newUserWasAdded());
 ```
 
-## Example 2 - Better reuse
+## <a name="example-2---better-reuse"></a>Reusing Condition
 
 Awaitility also supports splitting up the condition into a supplying and a matching part for better reuse. The example above can also be written as:
 
