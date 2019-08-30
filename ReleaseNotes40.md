@@ -1,8 +1,10 @@
 # Release Notes 4.0.0
 
+Released at: 2019-08-30
+
 ## Highlights
 
-* Awaitility now 4 requires Java 8 or above. This means that a lot of code could be removed internally as well as allowing an updated set of methods.
+* Awaitility now requires Java 8 or above. This means that a lot of code could be removed internally as well as allowing an updated set of methods.
 *  The API has been updated to use `java.time.Duration` instead of `org.awaitility.Duration` (see [backward incompatible changes](#backward-incompatible-changes) for more info).
 * Better handling of InterruptedException using code from Guava (Uninterruptibles#sleepUninterruptibly) (issue 134)
 * Added support for Adder's. For example: `await().untilAdder(myLongAdder, equalTo(5L))`
