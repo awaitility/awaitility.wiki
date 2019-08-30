@@ -4,6 +4,7 @@ This is the documentation for Awaitility 4.x and above. For version 3.x and belo
 For Scala documentation click [here](Scala).<br>
 For Groovy documentation click [here](Groovy).<br>
 For Kotlin documentation click [here](Kotlin).<br>
+---
 
 # Contents
 1. [Static imports](#static-imports)
