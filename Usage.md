@@ -129,7 +129,7 @@ or:
 await().until( fieldIn(object).ofType(int.class).andAnnotatedWith(MyAnnotation.class), equalTo(2) );
 ```
 
-## Example 5 - Atomic
+## <a name="example-5---atomic"></a>Atomic / Adders
 
 If you're using [Atomic](http://download.oracle.com/javase/1,5.0/docs/api/java/util/concurrent/atomic/package-summary.html) structures Awaitility provides a simple way to wait until they match a specific value:
 
