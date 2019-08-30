@@ -7,7 +7,7 @@ For Kotlin documentation click [here](Kotlin).<br>
 1. [Usage examples](#usage-examples)
    1. [Simple](#simple)
    1. [Reusing Conditions](#reusing-conditions)
-   1. [Fields](#example-4---fields)
+   1. [Fields](#fields)
    1. [Atomic](#example-5---atomic)
    1. [Advanced](#example-6---advanced)
    1. [Java 8](#example-7---java-8)
@@ -84,9 +84,9 @@ Awaitility also supports splitting up the condition into a supplying and a match
 await().until( userRepositorySize(), equalTo(1) );
 ```
 
-The `userRepositorySize` method is now a `Supplier` of type `Integer`:
+The `userRepositorySize` method is now a `Callable` of type `Integer`:
 ```java
-private Supplier<Integer> userRepositorySize() {
+private Callable<Integer> userRepositorySize() {
       return () -> userRepository.size(); // The suppling part of the condition
 }
 ```
@@ -99,7 +99,7 @@ Now we could reuse the `userRepositorySize` in a different test. E.g. let's say 
 publish(new AddUserMessage("User 1"), new AddUserMessage("User 2"), new AddUserMessage("User 3"));
 ```
 
-We now reuse the `userRepositorySize` supplier and simply update the Hamcrest matcher:
+We now reuse the `userRepositorySize` "condition supplier" and simply update the Hamcrest matcher:
 ```java
 await().until( userRepositorySize(), equalTo(3) );
 ```
@@ -110,27 +110,7 @@ In simple cases like this you could of course also make use of Java method refer
 await().until(userRepository::size, equalTo(3) );
 ```
 
-## Example 3 - Proxy based conditions
-It's also possible to achieve the same result by building up the supplier part using a proxy:
-
-```java
-await().untilCall( to(userRepository).size(), equalTo(3) );
-```
-
-`to` is method in `org.awaitility.proxy.AwaitilityClassProxy` which you can use to define the suppling part inline in the await statement. Thus you don't need to create a `Callable` yourself since it's done for you. Which option you like best depends on the use case and readability.
-
-**Important:** As of version 3.0.0 proxy conditions are not a part of Awaitility core so in order to use this functionality you have to depend in this additional library:
-
-```xml
-<dependency>
-  <groupId>org.awaitility</groupId>
-  <artifactId>awaitility-proxy</artifactId>
-  <version>3.1.6</version>
-  <scope>test</scope>
-</dependency>
-```
-
-## Example 4 - Fields
+## <a name="example-4---fields"></a>Fields
 You can also build the suppling part by referring to a field. E.g:
 
 ```java
