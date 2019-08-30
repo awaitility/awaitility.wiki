@@ -159,7 +159,7 @@ Likewise, if using Accumulators such as [LongAccumulator](https://docs.oracle.co
 await().untilAccumulator(myLongAccumulator, equalTo(5L))
 ``` 
 
-## <a name="example-6---advanced"></a> Advanced
+## <a name="example-6---advanced"></a>Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
 ```java
 with().pollInterval(ONE_HUNDERED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
