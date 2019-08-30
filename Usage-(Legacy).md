@@ -1,4 +1,4 @@
-**NOTE: This is the documentation for Awaitility 1.x to 3.x and it does not reflect the latest changes to Awaitility. To find the latest documentation see [here](Usage)**
+**NOTE: This is the documentation for Awaitility 1.x to 3.x and it does not reflect the latest changes to Awaitility. To find the latest documentation see [here](Usage). If you're still using a Java version that is less than 8 then you need to use Awaitility 3.x and this is the documentation to use.**
 
 
 For Scala documentation click [here](Scala).<br>
