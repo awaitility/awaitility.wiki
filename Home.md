@@ -3,7 +3,7 @@
 # Menu
 * [Getting Started](Getting_started)
 * [Downloads](Downloads)
-* [Usage Guide](Usage)
+* [Usage Guide](Usage) (Still using Awaitility 3 or below? Refer to [this]() documentation instead).
 * [Groovy Support](Groovy)
 * [Scala Support](Scala)
 * [Kotlin Support](Kotlin)
