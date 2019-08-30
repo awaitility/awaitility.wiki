@@ -243,7 +243,7 @@ A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So
 public void waitUntilCompleted() throws Exception { ... }
 ```
 
-that may throw an exception, you also have to catch this exception when using lambda expressions:
+that may throw an exception, you are forced you catch the exception if `untilAsserted` took a `Runnable` as its parameter value:
 
 ```java
 await().untilAsserted(() -> {
@@ -255,7 +255,11 @@ await().untilAsserted(() -> {
 });
 ```
 
-This is very verbose so Awaitility improves this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ThrowingRunnable.html) interface that takes care of this automatically.
+Luckily Awaitility gets around this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/3.1.6/org/awaitility/core/ThrowingRunnable.html) interface that you pass to `untilAsserted` instead of a `Runnable`. So the code you need to write simply looks like this:
+
+```java
+await().untilAsserted(() -> waitUntilCompleted());
+```
 
 ## Example 11 - At Least
 
