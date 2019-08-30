@@ -5,7 +5,6 @@ Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility"
 | File        | Description   |
 | ----------- |---------------|
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-4.0.0.zip">awaitility-4.0.0.zip</a> | Awaitility Java DSL 4.0.0 (including javadocs and source) |
-| <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-proxy-4.0.0.zip">awaitility-proxy-4.0.0.zip</a> | Awaitility [Proxy](Usage#example-3---proxy-based-conditions) support for 4.0.0 (including javadocs and source) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-4.0.0.zip">awaitility-groovy-4.0.0.zip</a> | Awaitility Groovy DSL 4.0.0 (including javadocs and source, requires Java DSL) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-4.0.0.zip">awaitility-scala-4.0.0.zip</a> | Awaitility Scala DSL 4.0.0 (including javadocs and source, requires Java DSL) |
 | <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-kotlin-4.0.0.zip">awaitility-kotlin-4.0.0.zip</a> | Awaitility Kotlin DSL 4.0.0 (including javadocs and source, requires Java DSL) |
