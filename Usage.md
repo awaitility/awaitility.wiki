@@ -84,10 +84,10 @@ Awaitility also supports splitting up the condition into a supplying and a match
 await().until( userRepositorySize(), equalTo(1) );
 ```
 
-The `userRepositorySize` method is now a `Callable` of type `Integer`:
+The `userRepositorySize` method is now a `Supplier` of type `Integer`:
 ```java
-private Callable<Integer> userRepositorySize() {
-      return () -> userRepository.size(); // The condition supplier part
+private Supplier<Integer> userRepositorySize() {
+      return () -> userRepository.size(); // The suppling part of the condition
 }
 ```
 
