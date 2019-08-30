@@ -13,7 +13,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Lambdas](#lambdas)
    1. [Using AssertJ or Fest Assert](#using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#ignoring-exceptions)
-   1. [Checked exceptions in Runnable lambda expressions](#example-10---checked-exceptions-in-runnable-lambda-expressions)
+   1. [Checked exceptions in Runnable lambda expressions](#checked-exceptions-in-runnable-lambda-expressions)
    1. [At Least](#example-11---at-least)
    1. [Ignoring uncaught exceptions](#example-12---ignoring-uncaught-exceptions)
 1. [Thread Handling](#thread-handling)
@@ -235,7 +235,7 @@ given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find 
 
 As of version 3.0.0 you can also ignore instances of `Throwable`.
 
-## Example 10 - Checked exceptions in Runnable lambda expressions
+## <a name="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>Checked exceptions in Runnable lambda expressions
 
 A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
 
