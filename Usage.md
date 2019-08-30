@@ -5,7 +5,7 @@ For Kotlin documentation click [here](Kotlin).<br>
 # Contents
 1. [Static imports](#static-imports)
 1. [Usage examples](#usage-examples)
-   1. [Simple](#example-1---simple)
+   1. [Simple](#simple)
    1. [Better reuse](#example-2---better-reuse)
    1. [Proxy based conditions](#example-3---proxy-based-conditions)
    1. [Fields](#example-4---fields)
@@ -44,7 +44,7 @@ It may also be useful to import these methods:
 
 # Usage examples
 
-## Example 1 - Simple
+## <a name="example-1---simple"></a> Simple
 Let's assume that we send a "add user" message to our asynchronous system like this:
 
 ```java
