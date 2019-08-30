@@ -44,7 +44,7 @@ It may also be useful to import these methods:
 
 # Usage examples
 
-## <a name="example-1---simple"></a> Simple
+## <a name="example-1---simple"></a>Simple
 Let's assume that we send a "add user" message to our asynchronous system like this:
 
 ```java
