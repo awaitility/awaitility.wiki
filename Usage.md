@@ -147,13 +147,13 @@ AtomicBoolean atomic = new AtomicBoolean(false);
 await().untilTrue(atomic);
 ```
 
-If you're using adders such as [LongAdder](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAdder.html) Awaitility allows you to simply wait for it to reach a certain value:
+If you're using Adders, such as [LongAdder](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAdder.html), Awaitility allows you to simply wait for it to reach a certain value:
 
 ```java
 await().untilAdder(myLongAdder, equalTo(5L))
 ```
 
-Likewise, if using accumulators such as [LongAccumulator](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAccumulator.html) you can do:
+Likewise, if using Accumulators such as [LongAccumulator](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAccumulator.html), you can do:
 
 ```java
 await().untilAccumulator(myLongAccumulator, equalTo(5L))
