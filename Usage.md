@@ -76,7 +76,7 @@ By default Awaitility will wait for 10 seconds and if the size of the user repos
 await().atMost(5, SECONDS).until(newUserWasAdded());
 ```
 
-## <a name="example-2---better-reuse"></a>Reusing Condition
+## <a name="example-2---better-reuse"></a>Reusing Conditions
 
 Awaitility also supports splitting up the condition into a supplying and a matching part for better reuse. The example above can also be written as:
 
