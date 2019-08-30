@@ -1,5 +1,6 @@
 This is the documentation for Awaitility 4.x and above. For version 3.x and below please refer to [this](Usage-(Legacy)) documentation instead.
 
+---
 For Scala documentation click [here](Scala).<br>
 For Groovy documentation click [here](Groovy).<br>
 For Kotlin documentation click [here](Kotlin).<br>
