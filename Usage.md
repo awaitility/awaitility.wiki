@@ -263,7 +263,7 @@ await().untilAsserted(() -> waitUntilCompleted());
 
 ## <a name="example-11---at-least"></a>At Least
 
-As of version 2.0.0 you can instruct Awaitility wait *at least* a certain amount of time. For example:
+You can instruct Awaitility wait *at least* a certain amount of time. For example:
 
 ```java
 await().atLeast(1, SECONDS).and().atMost(2, SECONDS).until(value(), equalTo(1));
@@ -353,8 +353,6 @@ If you don't specify any timeout Awaitility will wait for 10 seconds and then th
 You can also reset back to the default values using `Awaitility.reset()`.
 
 # Polling 
-
-Awaitility 1.7.0 introduced non-fixed poll intervals complementary to the fixed poll interval available in the previous version. 
 
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
