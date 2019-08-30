@@ -9,7 +9,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Reusing Conditions](#reusing-conditions)
    1. [Fields](#fields)
    1. [Atomic, Adders and Accumulators](#atomic-adders-and-accumulators)
-   1. [Advanced](#example-6---advanced)
+   1. [Advanced](#advanced)
    1. [Java 8](#example-7---java-8)
    1. [Using AssertJ or Fest Assert](#example-8---using-assertj-or-fest-assert)
    1. [Ignoring Exceptions](#example-9---ignoring-exceptions)
