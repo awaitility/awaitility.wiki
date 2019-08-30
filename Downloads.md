@@ -1,5 +1,7 @@
 Files are hosted at <a href="https://bintray.com/johanhaleby/generic/awaitility">Bintray</a>. 
 
+**Note**: It's recommended to use a build tool such as Maven or Gradle. See [getting started guide](https://github.com/awaitility/awaitility/wiki/Getting_started) for instructions.
+
 ## Current downloads
 
 | File        | Description   |
