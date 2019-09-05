@@ -14,7 +14,7 @@ Maven:
 
 Gradle:
 ```groovy
-testCompile 'org.awaitility:awaitility:4.0.0'
+testImplementation 'org.awaitility:awaitility:4.0.0'
 ```
 
 ## Kotlin DSL
@@ -33,7 +33,7 @@ Maven:
 
 Gradle:
 ```groovy
-testCompile 'org.awaitility:awaitility-kotlin:4.0.0'
+testImplementation 'org.awaitility:awaitility-kotlin:4.0.0'
 ```
 
 ## Scala DSL
@@ -54,7 +54,7 @@ val awaitility-scala = "org.awaitility" % "awaitility-scala" % "4.0.0"
 
 Gradle:
 ```groovy
-testCompile 'org.awaitility:awaitility-scala:4.0.0'
+testImplementation 'org.awaitility:awaitility-scala:4.0.0'
 ```
 
 ## Groovy DSL
@@ -77,7 +77,7 @@ Grapes:
 
 Gradle:
 ```groovy
-testCompile 'org.awaitility:awaitility-groovy:4.0.0'
+testImplementation 'org.awaitility:awaitility-groovy:4.0.0'
 ```
 
 ## Non-Maven / Gradle users
