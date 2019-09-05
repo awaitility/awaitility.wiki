@@ -17,6 +17,8 @@ Gradle:
 testImplementation 'org.awaitility:awaitility:4.0.0'
 ```
 
+Note that Android developers may wish to replace `testImplementation` with `androidTestImplementation`. 
+
 ## Kotlin DSL
 
 The [Kotlin DSL](Kotlin) adds some useful extension functions (it's not required to use Awaitility from Kotlin).
