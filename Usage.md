@@ -455,7 +455,13 @@ There's a built-in `ConditionEvaluationListener` for logging called <a href="htt
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
 ```
 
-Note that Awaitility 1.6.1 only support Hamcrest-based conditions but in 1.6.2 and above all condition types work.
+Awaitility 4.0.2 introduces three new hooks (default mehtods) in the `ConditionEvaluationListener` interface:
+
+| Method        | Description   | 
+| ------------------ |-------------|
+| beforeEvaluation   | Hook that is called before a condition is evaluated |
+| exceptionIgnored   | Handle ignored exception that get thrown while condition evaluation |
+| onTimeout          | Hook that is called when a condition has timed out      |
 
 # Duration
 Awaitility provides a [Duration](http://static.javadoc.io/org.awaitility/awaitility/1.6.5/org/awaitility/Duration.html) class that contains some predefined duration values such as `ONE_HUNDRED_MILLISECONDS`, `FIVE_SECONDS` and `ONE_MINUTE`. You can also perform some basic math operations on a `Duration` instance. For example:
