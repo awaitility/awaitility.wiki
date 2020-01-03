@@ -455,7 +455,7 @@ There's a built-in `ConditionEvaluationListener` for logging called <a href="htt
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
 ```
 
-Awaitility 4.0.2 introduces three new hooks (default mehtods) in the `ConditionEvaluationListener` interface:
+Awaitility 4.0.2 introduces three new hooks (default methods) in the `ConditionEvaluationListener` interface:
 
 | Method        | Description   | 
 | ------------------ |-------------|
