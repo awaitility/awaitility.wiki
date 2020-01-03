@@ -312,8 +312,15 @@ private static class ErrorTestTask implements Runnable {
 }
 ```
 
-### <a name="assert-that-a-value-is-maintained"></a>Ignoring uncaught exceptions
+### <a name="assert-that-a-value-is-maintained"></a>Assert that a value is maintained
 
+As of Awaitility 4.0.2 it's possible to assert that a value is maintained during a specific period of time. For example if you need to make sure that a value in a repository maintains a specific value during 800 out of 1500  milliseconds:
+
+```java
+await().during(800, MILLISECONDS).atMost(1500, MILLISECONDS).until(() -> myRepository.findById("id"), equalTo("something"));
+```
+
+Awaitility will wait for at most 1500 milliseconds and while doing so `myRepository.findById("id")` must be equal to "something" for at least 800 milliseconds.
 
 # Thread Handling
 
