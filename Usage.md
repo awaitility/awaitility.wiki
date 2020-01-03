@@ -22,6 +22,7 @@ For Kotlin documentation click [here](Kotlin).<br>
    1. [Checked exceptions in Runnable lambda expressions](#checked-exceptions-in-runnable-lambda-expressions)
    1. [At Least](#at-least)
    1. [Ignoring uncaught exceptions](#ignoring-uncaught-exceptions)
+   1. [Assert that a value is maintained (during)](#assert-that-a-value-is-maintained)
 1. [Thread Handling](#thread-handling)
 1. [Exception handling](#exception-handling)
 1. [Deadlock detection](#deadlock-detection)
@@ -310,6 +311,9 @@ private static class ErrorTestTask implements Runnable {
     }
 }
 ```
+
+### <a name="assert-that-a-value-is-maintained"></a>Ignoring uncaught exceptions
+
 
 # Thread Handling
 
