@@ -474,6 +474,15 @@ Awaitility 4.0.2 introduces three new hooks (default methods) in the `ConditionE
 | exceptionIgnored   | Handle ignored exception that get thrown while condition evaluation |
 | onTimeout          | Hook that is called when a condition has timed out      |
 
+
+As of Awaitility 4.0.3 `ConditionEvaluationLogger` takes a `Consumer<String>` with a pre-assembled logging message. You can use this to for example log intermediary values using slf4j instead of `System.out.println` or log to to disk or a data structure such as `CopyOnWriteArrayList`. For example:
+
+```java
+await().conditionEvaluationListener(new ConditionEvaluationLogger(log::info)).until(<some condition>);
+```
+
+This will log using a the logger `log` instead of printing to the console.
+
 # Duration
 Awaitility provides a [Duration](http://static.javadoc.io/org.awaitility/awaitility/1.6.5/org/awaitility/Duration.html) class that contains some predefined duration values such as `ONE_HUNDRED_MILLISECONDS`, `FIVE_SECONDS` and `ONE_MINUTE`. You can also perform some basic math operations on a `Duration` instance. For example:
 
