@@ -314,7 +314,7 @@ private static class ErrorTestTask implements Runnable {
 
 ### <a name="assert-that-a-value-is-maintained"></a>Assert that a value is maintained
 
-As of Awaitility 4.0.3 it's possible to assert that a value is maintained during a specific period of time. For example if you need to make sure that a value in a repository maintains a specific value during 800 out of 1500  milliseconds:
+As of Awaitility 4.0.2 it's possible to assert that a value is maintained during a specific period of time. For example if you need to make sure that a value in a repository maintains a specific value during 800 out of 1500  milliseconds:
 
 ```java
 await().during(800, MILLISECONDS).atMost(1500, MILLISECONDS).until(() -> myRepository.findById("id"), equalTo("something"));
@@ -466,7 +466,7 @@ There's a built-in `ConditionEvaluationListener` for logging called <a href="htt
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...
 ```
 
-Awaitility 4.0.3 introduces three new hooks (default methods) in the `ConditionEvaluationListener` interface:
+Awaitility 4.0.2 introduces three new hooks (default methods) in the `ConditionEvaluationListener` interface:
 
 | Method        | Description   | 
 | ------------------ |-------------|
