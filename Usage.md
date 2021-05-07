@@ -33,7 +33,7 @@ For Kotlin documentation click [here](Kotlin).<br>
     1. [Iterative](#iterative-poll-interval)
     1. [Custom](#custom-poll-interval)
 1. [Condition Evaluation Listener](#condition-evaluation-listener)
-1. [Duration](#duration)
+1. [Fail-Fast Conditions](#fail---fast-conditions)
 1. [Important](#important)
 1. [Links and code examples](#links-and-code-examples)
 
@@ -481,15 +481,17 @@ As of Awaitility 4.0.3 `ConditionEvaluationLogger` takes a `Consumer<String>` wi
 await().conditionEvaluationListener(new ConditionEvaluationLogger(log::info)).until(<some condition>);
 ```
 
-This will log using a the logger `log` instead of printing to the console.
+This will log using the logger `log` instead of printing to the console.
 
-# Duration
-Awaitility provides a [Duration](http://static.javadoc.io/org.awaitility/awaitility/1.6.5/org/awaitility/Duration.html) class that contains some predefined duration values such as `ONE_HUNDRED_MILLISECONDS`, `FIVE_SECONDS` and `ONE_MINUTE`. You can also perform some basic math operations on a `Duration` instance. For example:
+# Fail-Fast Conditions
+
+Awaitility (as of version 4.1.0) supports something called "fail-fast conditions". This is a special condition that, if fulfilled, will throw a `org.awaitility.core.TerminalFailureException` immediately, thus failing the test. This is good when you have a condition that you know beforehand should never be evaluated to `true`. So instead of waiting the full duration of a normal condition evaluation period, the test will fail-fast if this condition evaluates to `true`. For example:
 
 ```java
-new Duration(5, SECONDS).plus(17, MILLISECONDS);
+await().timeout(Duration.ofSeconds(5)).failFast(() -> orders.findById(1234).state == PAID).until(() -> orders.findById(1234).state == CLOSED);
 ```
-which will return a new Duration of 5017 milliseconds. Note that Durations are immutable so calling `plus` will return a new instance. This is mainly useful when working with non-fixed [poll intervals](#polling).
+
+This will fail-fast if the state of order 1234 is ever equal to "PAID" during the 5-second evaluation of the condition specified in "until".
 
 # Important
 Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
