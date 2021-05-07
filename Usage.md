@@ -495,8 +495,20 @@ await().timeout(Duration.ofSeconds(5))
 
 This will fail-fast if the state of order 1234 is ever equal to "PAID" during the 5-second evaluation of the condition specified in "until".
 
+If you want a more descriptive error message you can supply a "fail-fast reason":
+
+```java
+.. .failFast("Order should never be considered paid when it's voided", () -> orders.findById(1234).state == PAID)
+```
+
+It's also possible to configure a fail-fast reason globally for all tests:
+
+```java
+Awaitility.setDefaultFailFastCondition(something::thatReturnsTrueOrFalse);
+```
+
 # Important
-Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
+Awaitility does nothing to ensure thread safety or thread synchronization! This is your responsibility! Make sure your code is correctly synchronized or that you are using thread-safe data structures such as volatile fields or classes such as AtomicInteger and ConcurrentHashMap. 
  
 
 # Links and code examples
