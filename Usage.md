@@ -490,7 +490,7 @@ Awaitility (as of version 4.1.0) supports something called "fail-fast conditions
 ```java
 await().timeout(Duration.ofSeconds(5))
        .failFast(() -> orders.findById(1234).state == PAID)
-       .until(() -> orders.findById(1234).state == CLOSED);
+       .until(() -> orders.findById(1234).state == VOIDED);
 ```
 
 This will fail-fast if the state of order 1234 is ever equal to "PAID" during the 5-second evaluation of the condition specified in "until".
