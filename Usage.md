@@ -475,7 +475,7 @@ Awaitility 4.0.2 introduces three new hooks (default methods) in the `ConditionE
 | onTimeout          | Hook that is called when a condition has timed out      |
 
 
-As of Awaitility 4.1.1 `ConditionEvaluationLogger` takes a `Consumer<String>` with a pre-assembled logging message. You can use this to for example log intermediary values using slf4j instead of `System.out.println` or log to to disk or a data structure such as `CopyOnWriteArrayList`. For example:
+As of Awaitility 4.1.0 `ConditionEvaluationLogger` takes a `Consumer<String>` with a pre-assembled logging message. You can use this to for example log intermediary values using slf4j instead of `System.out.println` or log to to disk or a data structure such as `CopyOnWriteArrayList`. For example:
 
 ```java
 await().conditionEvaluationListener(new ConditionEvaluationLogger(log::info)).until(<some condition>);
@@ -485,7 +485,7 @@ This will log using the logger `log` instead of printing to the console.
 
 # Fail-Fast Conditions
 
-Awaitility (as of version 4.1.1) supports something called "fail-fast conditions". This is a special condition that, if fulfilled, will throw a `org.awaitility.core.TerminalFailureException` immediately, thus failing the test. This is good when you have a condition that you know beforehand should never be evaluated to `true`. So instead of waiting the full duration of a normal condition evaluation period, the test will fail-fast if this condition evaluates to `true`. For example:
+Awaitility (as of version 4.1.0) supports something called "fail-fast conditions". This is a special condition that, if fulfilled, will throw a `org.awaitility.core.TerminalFailureException` immediately, thus failing the test. This is good when you have a condition that you know beforehand should never be evaluated to `true`. So instead of waiting the full duration of a normal condition evaluation period, the test will fail-fast if this condition evaluates to `true`. For example:
 
 ```java
 await().timeout(Duration.ofSeconds(5))
