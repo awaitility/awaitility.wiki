@@ -501,10 +501,23 @@ If you want a more descriptive error message you can supply a "fail-fast reason"
 .. .failFast("Order should never be considered paid when it's voided", () -> orders.findById(1234).state == PAID)
 ```
 
+As of 4.2.0, you can also use assertions for fail-fast conditions:
+
+```java
+await().timeout(Duration.ofSeconds(5))
+       .failFast("Order should never be considered paid when it's voided", 
+                 () -> assertThat(orders.findById(1234).state).isEqualTo(PAID))
+       .until(() -> orders.findById(1234).state == VOIDED);
+```
+
+This will include both the message ("Order should never be considered paid when it's voided") and the `AssertionError` provided by assertj (or your assertion library of choice) for better error details.
+
+
 It's also possible to configure a fail-fast reason globally for all tests:
 
 ```java
 Awaitility.setDefaultFailFastCondition(something::thatReturnsTrueOrFalse);
+Awaitility.setDefaultFailFastCondition(() -> assertThat(something).isEqualTo("error"));
 ```
 
 # Important
