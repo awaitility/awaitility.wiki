@@ -501,7 +501,7 @@ If you want a more descriptive error message you can supply a "fail-fast reason"
 .. .failFast("Order should never be considered paid when it's voided", () -> orders.findById(1234).state == PAID)
 ```
 
-As of 4.2.2, you can also use assertions for fail-fast conditions:
+As of 4.2.0, you can also use assertions for fail-fast conditions:
 
 ```java
 await().timeout(Duration.ofSeconds(5))
