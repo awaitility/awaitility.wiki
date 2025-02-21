@@ -146,6 +146,14 @@ AtomicInteger atomic = new AtomicInteger(0);
 await().untilAtomic(atomic, equalTo(1));
 ```
 
+or if you prefer AssertJ:
+
+```java
+AtomicInteger atomic = new AtomicInteger(0);
+// Do some async stuff that eventually updates the atomic integer
+await().untilAtomic(atomic, value -> assertThat(value).isEqualTo(1));
+```
+
 Waiting for an AtomicBoolean is even simpler:
 
 ```java
@@ -160,11 +168,22 @@ If you're using Adders, such as [LongAdder](https://docs.oracle.com/javase/8/doc
 await().untilAdder(myLongAdder, equalTo(5L))
 ```
 
+or if you prefer AssertJ:
+
+```java
+await().untilAdder(myLongAdder, value -> assertThat(value).isEqualTo(5L));
+```
+
 Likewise, if using Accumulators such as [LongAccumulator](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAccumulator.html), you can do:
 
 ```java
 await().untilAccumulator(myLongAccumulator, equalTo(5L))
 ``` 
+or if you prefer AssertJ:
+
+```java
+await().untilAccumulator(myLongAccumulator, value -> assertThat(value).isEqualTo(5L));
+```
 
 ## <a name="example-6---advanced"></a>Advanced
 Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
@@ -214,6 +233,12 @@ You can use <a href="http://joel-costigliola.github.io/assertj/">AssertJ</a> or 
 
 ```java
 await().atMost(5, SECONDS).untilAsserted(() -> assertThat(fakeRepository.getValue()).isEqualTo(1));
+```
+
+As of Awaility 4.3.0 you can also do:
+
+```java
+await().untilAsserted(fakeRepository::getValue, value -> assertThat(value).isEqualTo(1));
 ```
 
 ## <a name="example-9---ignoring-exceptions"></a>Ignoring Exceptions
