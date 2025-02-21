@@ -238,7 +238,7 @@ await().atMost(5, SECONDS).untilAsserted(() -> assertThat(fakeRepository.getValu
 As of Awaility 4.3.0 you can also do:
 
 ```java
-await().untilAsserted(fakeRepository::getValue, value -> assertThat(value).isEqualTo(1));
+await().atMost(5, SECONDS).untilAsserted(fakeRepository::getValue, value -> assertThat(value).isEqualTo(1));
 ```
 
 ## <a name="example-9---ignoring-exceptions"></a>Ignoring Exceptions
