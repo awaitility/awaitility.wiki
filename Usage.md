@@ -384,13 +384,23 @@ If you don't need to catch exceptions in all threads you can use [dontCatchUncau
 Awaitility automatically detects deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/4.3.0/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/4.3.0/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
 
 # Defaults
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/4.3.0/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. The default poll interval and poll delay is 100 milliseconds. You can also specify the default values yourself using:
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/4.3.0/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. By default the poll interval and poll delay are 100 milliseconds. You can also specify the default values yourself using:
   
 ```java
   Awaitility.setDefaultTimeout(..)
   Awaitility.setDefaultPollInterval(..)
   Awaitility.setDefaultPollDelay(..)
 ```
+
+You can also configure these defaults using JVM system properties when Awaitility is initialized. The values use ISO-8601 duration format:
+
+```text
+-Dawaitility.defaultTimeout=PT5S
+-Dawaitility.defaultPollInterval=PT0.1S
+-Dawaitility.defaultPollDelay=PT0.2S
+```
+
+If a system property cannot be parsed Awaitility falls back to the normal built-in default value. Also note that `Awaitility.reset()` resets the defaults back to the property-derived values when such properties are defined.
   
 You can also reset back to the default values using `Awaitility.reset()`.
 
