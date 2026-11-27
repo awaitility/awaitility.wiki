@@ -66,6 +66,114 @@ await withAlias "Kotlin Test" ignoreExceptionsInstanceOf
       ONE_MINUTE untilCallTo { fakeRepository.value } matches { it == 1 }
 ```
 
+The examples below use `import org.awaitility.kotlin.*` and `import kotlin.time.Duration.Companion.seconds`.
+
+### during
+
+`during` checks that a condition holds continuously for a period of time (see [Assert that a value is maintained](Usage#assert-that-a-value-is-maintained) for details):
+
+```kotlin
+await during 10.seconds until { repository.count() == 2 }
+```
+
+As of 4.4.0 this works with the default timeout. If you don't set `atMost` yourself, the default timeout is extended by the `during` period, so the example above gets 20 seconds in total. If you do set `atMost` and it is too short to fit the poll delay plus the `during` period, the await fails at once with a `ConditionTimeoutException` that says why:
+
+```kotlin
+// Fails at once: 1 second minus the poll delay can never fit 5 seconds
+await atMost 1.seconds during 5.seconds until { repository.count() == 2 }
+```
+
+### Timeout message
+
+As of 4.4.0 you can add your own text to the timeout message with `withTimeoutMessage`. The lambda is only called if the await times out, so it can describe the state at that moment. The text is added on a new line after the normal message:
+
+```kotlin
+await atMost 5.seconds withTimeoutMessage { "Order state was ${orders.stateOf(orderId)}" } until { orders.stateOf(orderId) == SHIPPED }
+```
+
+See [Timeout message](Usage#timeout-message) for the details.
+
+### onTimeout
+
+As of 4.4.0 you can run code once when an await times out, just before the `ConditionTimeoutException` is thrown. For example to print logs before the test fails:
+
+```kotlin
+await atMost 5.seconds onTimeout { env.printErrors() } until { order.isShipped() }
+```
+
+The lambda gets a `TimeoutEvent`, so you can also use the message:
+
+```kotlin
+await atMost 5.seconds onTimeout { event -> println(event.description) } until { order.isShipped() }
+```
+
+It is not called when the condition throws, or when a fail-fast condition fails. See [Run code when an await times out](Usage#run-code-when-an-await-times-out).
+
+### untilOrTimeout and untilAssertedOrTimeout
+
+As of 4.4.0 you can wait without getting an exception on timeout. `untilOrTimeout` and `untilAssertedOrTimeout` return an `AwaitResult` instead:
+
+```kotlin
+val result = await atMost 2.seconds untilOrTimeout { repository.count() == 2 }
+if (!result.isSuccess) {
+    println(result.cause.message)
+}
+
+val asserted = await atMost 2.seconds untilAssertedOrTimeout {
+    assertThat(repository.count()).isEqualTo(2)
+}
+```
+
+For `untilOrTimeout`, `result.value` is the last `Boolean` the lambda returned. For `untilAssertedOrTimeout` it is always `null`. Only the timeout becomes a failed result. Fail-fast failures and exceptions that are not ignored are still thrown.
+
+For a supplier and a predicate, call the Java method directly:
+
+```kotlin
+val result = await.atMost(Duration.ofSeconds(2)).untilOrTimeout({ repository.count() }) { it == 2 }
+```
+
+See [Awaiting without throwing on timeout](Usage#awaiting-without-throwing-on-timeout).
+
+### untilThrown and untilThrownExactly
+
+As of 4.4.0 you can wait until some code throws an exception. The exception type is a type parameter, and you get the exception back:
+
+```kotlin
+val e = await.atMost(5.seconds).untilThrown<IOException> { client.fetch("/status") }
+```
+
+`untilThrown<T>` also matches subclasses of `T`. `untilThrownExactly<T>` only matches `T` itself. If the code returns normally, Awaitility keeps polling. Any other exception fails the wait right away unless you ignore it, for example with `ignoreException IllegalStateException::class`. These two are not infix functions, since an infix call can't take a type parameter. See [Wait until an exception is thrown](Usage#wait-until-an-exception-is-thrown).
+
+### Fail fast
+
+As of 4.4.0 the Kotlin DSL supports [fail-fast conditions](Usage#fail-fast-conditions). If the fail-fast condition says the await can never succeed, Awaitility stops at once and throws a `TerminalFailureException`, instead of waiting for the timeout:
+
+```kotlin
+await atMost 1.minutes failFast { workflow.phase == "Failed" } until { workflow.phase == "Done" }
+```
+
+The fail-fast condition is true when the workflow is in a state it cannot recover from (`minutes` comes from `kotlin.time.Duration.Companion.minutes`).
+
+To add a reason to the exception, use `failFastWithReason`. The reason becomes the exception message:
+
+```kotlin
+await.failFastWithReason("Workflow failed") { workflow.phase == "Failed" } until { workflow.phase == "Done" }
+```
+
+You can also use an assertion library. Here the await fails fast when the assertion throws:
+
+```kotlin
+await failFastAsserted {
+    assertThat(workflow.phase).isNotEqualTo("Failed")
+} untilAsserted {
+    assertThat(workflow.phase).isEqualTo("Done")
+}
+```
+
+This form takes a reason too: `await.failFastAsserted("Workflow failed") { ... }`.
+
+Why the different names? In Kotlin, `await.failFast { .. }` and `await.failFast("reason") { .. }` with a bare lambda would be ambiguous between the Java `failFast(..)` overloads (one takes a `Callable`, the other a `ThrowingRunnable`), and a lambda returning `Boolean` and one returning `Unit` can't share a name. So the Kotlin names are `failFast` (condition), `failFastWithReason` (condition with a reason) and `failFastAsserted` (assertion, with or without a reason). Calls like `failFast(Callable { .. })` still go to the Java methods.
+
 Use the following Maven dependency:
 
 ```xml
