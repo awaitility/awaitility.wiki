@@ -1,26 +1,17 @@
+> **This page has moved to [www.awaitility.org/release-notes/1-3/](https://www.awaitility.org/release-notes/1-3/).** The headings below link to where each section is now.
+
 # Release notes 1.3
 
+Moved to [www.awaitility.org/release-notes/1-3/](https://www.awaitility.org/release-notes/1-3/).
+
 ## Backward incompatible changes
-`Awaitility.callTo` has been renamed to `Awaitility.to` which should be used together with the new `untilCall` method. I.e. instead of writing:
 
-```java
-await().until( callTo(myObject).myMethod(), equalTo(2) ); // Syntax up until Awaitility 1.2.1
-```
-you write 
-
-```java
-await().untilCall( to(myObject).myMethod(), equalTo(2) ); // Syntax Awaitility 
-```
+Moved to [www.awaitility.org/release-notes/1-3/#backward-incompatible-changes](https://www.awaitility.org/release-notes/1-3/#backward-incompatible-changes).
 
 ## Other notable changes
-* Awaitility now supports field suppliers using the new `fieldIn` construct, e.g.:
-```java
-await().until(fieldIn(myObject).ofType(int.class), equalTo(
-```
-* Awaitility now has [Scala](Scala) support:
-```scala
-await until { myObject.myMethod == 2 }
-```
+
+Moved to [www.awaitility.org/release-notes/1-3/#other-notable-changes](https://www.awaitility.org/release-notes/1-3/#other-notable-changes).
 
 ## Minor changes
-Refer to the [change log](http://github.com/jayway/awaitility/raw/master/changelog.txt).
+
+Moved to [www.awaitility.org/release-notes/1-3/#minor-changes](https://www.awaitility.org/release-notes/1-3/#minor-changes).
